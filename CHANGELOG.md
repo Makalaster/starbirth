@@ -4,6 +4,11 @@ Versions follow [semantic versioning](https://semver.org): the first number goes
 saved by older versions stop working, the second when something is added or changed, and the third
 for fixes alone.
 
+## 1.2.2 (2026-12-29)
+
+- Starbirth has its own repository, https://github.com/Makalaster/starbirth. The address of the game
+  is the same, and Report an issue leads to the new repository.
+
 ## 1.2.1 (2026-12-26)
 
 - The footer's link about visit counting now opens the explanation. It seemed to do nothing when the

@@ -3,7 +3,7 @@
 A browser sandbox of stochastic self-propagating star formation. Play it at
 **https://makalaster.github.io/starbirth/**
 
-Found a problem or have an idea? [Report an issue](https://github.com/Makalaster/makalaster.github.io/issues/new/choose).
+Found a problem or have an idea? [Report an issue](https://github.com/Makalaster/starbirth/issues/new/choose).
 
 If you enjoy it, you can [support Starbirth on Ko-fi](https://ko-fi.com/makalaster).
 
@@ -179,9 +179,9 @@ the simulation, placing objects and changing constants while it runs.
 ## Credits
 
 Inspired by *Gaslight*, one of the 2008 Spore prototypes by Maxis. This is an
-independent reimplementation written from scratch, tuned by eye against
-recordings of the original; it contains no code, art or other material from
-Electronic Arts or Maxis, and isn't affiliated with or endorsed by them.
+original simulation, written from scratch. It contains no code, art or other
+material from Electronic Arts or Maxis, and isn't affiliated with or endorsed by
+them.
 
 ## License
 
