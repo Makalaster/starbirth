@@ -23,7 +23,13 @@ import { settings } from '../settings.js';
 import { gasOf, world } from '../world.js';
 
 /** Radius of a black hole; it shrinks as the hole dies. */
-export const holeRadius = (b) => (K.bhR0 + K.bhRg * Math.sqrt(b.m)) * (1 - 0.6 * (b.dy || 0));
+export const holeRadius = (b) => radiusOfMass(b.m) * (1 - 0.6 * (b.dy || 0));
+
+/** Radius of a healthy black hole of mass `m`. */
+export const radiusOfMass = (m) => K.bhR0 + K.bhRg * Math.sqrt(m);
+
+/** Mass of a healthy black hole of radius `r`. */
+export const massOfRadius = (r) => (Math.max(0, r - K.bhR0) / K.bhRg) ** 2;
 
 /** A new black hole. A few are rogues, born moving, that drift across the field eating a trail. */
 export const newHole = (x, y, m) => {

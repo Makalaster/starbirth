@@ -7,6 +7,7 @@ import { holeRadius } from '../physics/black-holes.js';
 import { whiteHoleRadius } from '../physics/white-holes.js';
 import { ctx, drawWrapped } from './canvas.js';
 import { settings } from '../settings.js';
+import { view } from '../view.js';
 import { world } from '../world.js';
 
 /** Draw the violet glow that builds up before a black hole and a white hole collide. */
@@ -208,9 +209,9 @@ function drawBlob(mem, lam, sx, sy) {
     return;
   }
 
-  // Big blobs are worked out at lower resolution and scaled up (their edges are soft anyway), so any size is
-  // drawn whole
-  const sc = Math.min(1, K.blobMax / Math.max(fw, fh));
+  // Worked out as sharp as the zoom shows it. Big blobs use a lower resolution and are scaled up (their edges are
+  // soft anyway), so any size is drawn whole
+  const sc = Math.min(view.zoom, K.blobMax / Math.max(fw, fh));
   const w = Math.max(2, Math.ceil(fw * sc));
   const h = Math.max(2, Math.ceil(fh * sc));
   if (blobCanvas.width < w || blobCanvas.height < h) {

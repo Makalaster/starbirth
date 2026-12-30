@@ -163,6 +163,8 @@ export const K = {
   // ---- Black holes ----
   /** Starting mass */
   bhM0: 20,
+  /** Largest radius of a black hole made by dragging, in cells */
+  bhDragMax: 8,
   /** Smallest radius */
   bhR0: 1.3,
   /** How radius grows with mass */

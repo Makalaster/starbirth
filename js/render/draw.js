@@ -17,14 +17,15 @@ import {
   vx,
   vy,
 } from '../grid.js';
-import { canvas, ctx, drawWrapped } from './canvas.js';
+import { canvas, ctx, drawWrapped, fillCircle } from './canvas.js';
 import { hazeB, hazeG, hazeR, ramp, voidB, voidG, voidR } from './colors.js';
 import { drawCollisions, drawHoles, drawWhiteHoles } from './holes.js';
 import { drawObjects, drawPulsars } from './objects.js';
 import { drawGlowingStars, drawPlainStars } from './stars.js';
 import { settings } from '../settings.js';
 import { showError } from '../ui/errors.js';
-import { erase, pointer, tool } from '../ui/tools.js';
+import { HOLE_RING, erase, newHoleSize, pointer } from '../ui/tools.js';
+import { view } from '../view.js';
 import { world } from '../world.js';
 
 /** The field is painted here at one pixel per cell, then stretched over the visible canvas. */
@@ -45,6 +46,9 @@ export function draw() {
   // Canvas pixels per grid cell
   const sx = canvas.width / W;
   const sy = canvas.height / H;
+
+  // Zoom and slide. Everything below draws as if the whole field were in view.
+  ctx.setTransform(view.zoom, 0, 0, view.zoom, -view.left * sx * view.zoom, -view.top * sy * view.zoom);
   const layer = (name, fn) => {
     try {
       fn(sx, sy);
@@ -97,8 +101,11 @@ export function draw() {
     if (world.holes.some((b) => b.cw)) {
       drawCollisions(sx, sy);
     }
-    if (pointer && tool !== 'hole') {
+    if (pointer) {
       drawBrush(sx, sy);
+    }
+    if (newHoleSize) {
+      drawNewHole(sx, sy);
     }
   });
 }
@@ -226,5 +233,20 @@ function drawBrush(sx, sy) {
   ctx.strokeStyle = erase ? 'rgba(255,120,120,.8)' : 'rgba(255,255,255,.5)';
   ctx.beginPath();
   ctx.arc(pointer.x * sx, pointer.y * sy, settings.brush * sx, 0, 6.283);
+  ctx.stroke();
+}
+
+/** A black hole being sized: the hole as it will be, inside a ring marking the edge of its glow. */
+function drawNewHole(sx, sy) {
+  const x = newHoleSize.x * sx;
+  const y = newHoleSize.y * sy;
+  const r = newHoleSize.r * sx;
+  ctx.lineWidth = 1.5 / view.zoom;
+  ctx.strokeStyle = 'rgba(255,214,150,.9)';
+  ctx.fillStyle = 'rgba(255,140,60,.16)';
+  fillCircle(x, y, r * HOLE_RING);
+  ctx.stroke();
+  ctx.fillStyle = '#000';
+  fillCircle(x, y, r);
   ctx.stroke();
 }

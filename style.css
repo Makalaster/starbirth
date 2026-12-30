@@ -334,6 +334,11 @@ main {
   align-items: center;
   gap: 6px;
 }
+#fsPill button[aria-pressed='true'] {
+  background: var(--hot);
+  color: #140800;
+  font-weight: 600;
+}
 #fsPill button:hover {
   border-color: var(--cyan);
 }
@@ -450,6 +455,46 @@ main {
 #stage.fs #hint {
   display: none;
 }
+/* Shown while zoomed in or in Move mode */
+#viewBadge {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  display: flex;
+  align-items: center;
+  padding-left: 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(5, 6, 15, 0.86);
+  font-size: 13px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 4;
+}
+#viewText {
+  padding: 8px 12px 8px 0;
+}
+#viewBadge button {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-left: 1px solid var(--line);
+  background: none;
+  color: var(--cyan);
+  font: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+}
+#viewBadge[hidden],
+#viewBadge button[hidden] {
+  display: none;
+}
+#stage.fs #viewBadge {
+  left: auto;
+  right: 10px;
+  top: 10px;
+  bottom: auto;
+}
 #hint {
   position: absolute;
   right: 10px;
@@ -506,6 +551,15 @@ aside h2 {
 .tools button:hover {
   border-color: var(--cyan);
 }
+/* Still usable: choosing a tool goes back to painting */
+#paintTools {
+  margin-top: 6px;
+}
+#stage.moving .fspg [data-fi^='tool:'],
+#stage.moving .fspg [data-fi='erase'],
+#paintTools.resting {
+  opacity: 0.5;
+}
 .sl {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -541,7 +595,8 @@ aside h2 {
 #modeBtns {
   margin: 8px 0;
 }
-#modeBtns button[aria-pressed='true'] {
+#modeBtns button[aria-pressed='true'],
+#moveBtns button[aria-pressed='true'] {
   background: var(--hot);
   color: #140800;
   border-color: var(--hot);
@@ -847,4 +902,10 @@ footer button {
 }
 footer a {
   padding: 6px 0;
+}
+
+@media (hover: hover) {
+  #stage.moving #cv {
+    cursor: grab;
+  }
 }

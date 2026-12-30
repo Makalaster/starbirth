@@ -51,6 +51,11 @@ as it heats.
   the last settings you loaded (remembered between visits), or reset
   everything to the original defaults.
 
+Zoom and move: pinch with two fingers to zoom in up to 4× and slide around. Switch
+from Paint to Move to slide with one finger or the mouse. The wheel zooms in Move
+mode and in full screen, and Full view goes back. With the Black hole tool, tap for
+a standard hole or drag outward for a bigger, heavier one.
+
 Full screen: the button on the field's corner or the F key; Esc exits. In full
 screen the field takes your screen's shape, continuing the gas outward, and a
 floating bar gives you swipeable pages of controls (Paint, New field, Settings,
@@ -58,6 +63,7 @@ View) that you can customize in the Look tab. The bar folds down into a small
 pill (folded by default on phones).
 
 Keyboard: Space pauses, 1/2/3/4 pick the heat, gas, star or black hole tool,
+X switches Add and Remove, M switches Paint and Move, 0 shows the whole field and
 F toggles full screen.
 
 ## How it works
@@ -154,6 +160,7 @@ The code is in `js/`:
 | `grid.js`, `world.js` | The gas and heat fields; everything else on the field, and mass totals |
 | `physics/` | One file per part of the simulation. `step.js` shows a whole tick in order |
 | `render/` | Drawing |
+| `view.js` | Which part of the field is in view |
 | `ui/` | The panel, full-screen bar, paint tools, stats and saving |
 
 `physics/` never touches the page, so it can be tested without a browser.

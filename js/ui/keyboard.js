@@ -2,7 +2,8 @@
  * Keyboard shortcuts.
  */
 import { isFullscreen, setFullscreen, toggleFullscreen } from './fullscreen.js';
-import { erase, paused, setErase, setPause, setTool } from './tools.js';
+import { showWholeField } from './gestures.js';
+import { erase, moving, paused, setErase, setMoving, setPause, setTool } from './tools.js';
 
 /** Keyboard shortcuts, by key name. */
 const SHORTCUTS = {
@@ -12,6 +13,8 @@ const SHORTCUTS = {
   3: () => setTool('star'),
   4: () => setTool('hole'),
   x: () => setErase(!erase),
+  m: () => setMoving(!moving),
+  0: () => showWholeField(),
   f: () => toggleFullscreen(),
   escape: () => {
     if (isFullscreen) {

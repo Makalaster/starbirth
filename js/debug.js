@@ -9,6 +9,7 @@ import { draw } from './render/draw.js';
 import { settings } from './settings.js';
 import { measure } from './ui/stats.js';
 import { setPause } from './ui/tools.js';
+import { view } from './view.js';
 import { recountMass, world } from './world.js';
 
 /** Create a black hole. */
@@ -29,6 +30,7 @@ function addPulsar(x, y) {
 }
 
 window.starbirth = {
+  view,
   P: settings,
   K,
   world,

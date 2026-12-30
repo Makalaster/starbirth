@@ -4,6 +4,13 @@ Versions follow [semantic versioning](https://semver.org): the first number goes
 saved by older versions stop working, the second when something is added or changed, and the third
 for fixes alone.
 
+## 1.3.0 (2026-12-28)
+
+- Pinch to zoom in and slide around the field, or use the mouse wheel in full screen and Move mode.
+- New **Paint** and **Move** switch: in Move, dragging slides the view instead of painting.
+- Drag outward with the Black hole tool to choose the hole's size. Bigger holes are heavier and pull
+  harder. A tap still makes the standard one.
+
 ## 1.2.2 (2026-12-29)
 
 - Starbirth has its own repository, https://github.com/Makalaster/starbirth. The address of the game

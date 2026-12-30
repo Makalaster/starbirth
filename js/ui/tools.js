@@ -1,13 +1,13 @@
 /**
- * Paint tools, pointer input, and pause and step.
+ * Paint tools, and pause and step. Touch and mouse input is in gestures.js.
  */
 import { countAction } from '../visits.js';
 import { K } from '../constants.js';
 import { H, W, cellAt, gas, heat, shortest, splat, takeGas } from '../grid.js';
-import { collapseAt, newHole } from '../physics/black-holes.js';
+import { collapseAt, massOfRadius, newHole, radiusOfMass } from '../physics/black-holes.js';
 import { addStar, randomStarMass } from '../physics/stars.js';
 import { step } from '../physics/step.js';
-import { canvas, stage } from '../render/canvas.js';
+import { stage } from '../render/canvas.js';
 import { settings } from '../settings.js';
 import { refreshBar } from './control-bar.js';
 import { $ } from './dom.js';
@@ -22,12 +22,44 @@ export let paused = false;
 /** Does the brush remove instead of add? */
 export let erase = false;
 
+/** Does one finger slide the view, instead of painting? */
+export let moving = false;
+
+/** Choose between painting and moving the view. */
+export function setMoving(v) {
+  moving = v;
+  $('mPaint').setAttribute('aria-pressed', !v);
+  for (const id of ['mMove', 'fsMove', 'fsPillMove']) {
+    $(id).setAttribute('aria-pressed', v);
+  }
+  $('paintTools').classList.toggle('resting', v);
+  stage.classList.toggle('moving', v);
+  onMovingChange();
+}
+
+/** Called after the mode changes; the gestures module shows it on the field. */
+let onMovingChange = () => {};
+
+/** Set what to call after the mode changes. */
+export function whenMovingChanges(fn) {
+  onMovingChange = fn;
+}
+
+$('mPaint').onclick = () => setMoving(false);
+
+$('mMove').onclick = () => setMoving(true);
+
+$('fsMove').onclick = $('fsPillMove').onclick = () => setMoving(!moving);
+
 /** Choose between adding and removing. */
 export function setErase(v) {
   erase = v;
   $('mAdd').setAttribute('aria-pressed', !v);
   $('mDel').setAttribute('aria-pressed', v);
   refreshBar();
+
+  // Choosing how to paint means painting is what's wanted
+  setMoving(false);
 }
 
 $('mAdd').onclick = () => setErase(false);
@@ -41,6 +73,7 @@ export function setTool(t) {
     b.setAttribute('aria-pressed', b.dataset.t === t);
   }
   refreshBar();
+  setMoving(false);
 }
 
 $('tools').addEventListener('click', (e) => {
@@ -63,49 +96,68 @@ $('stepB').onclick = () => {
   step();
 };
 
-/** Pointer position on the grid while pressed, otherwise null. */
+/** Where the brush is on the grid during a stroke, otherwise null. */
 export let pointer = null;
+
+/** A black hole being sized: its center, and the radius it will have. Null when there is none. */
+export let newHoleSize = null;
+
+/** The ring dragged out for a new hole marks the edge of its glow, this many times wider than the hole. */
+export const HOLE_RING = 3.2;
 
 /** How long the star tool has been held still. */
 let heldTicks = 0;
 
-/** Grid position of a pointer event. */
-function pointerToGrid(e) {
-  const r = canvas.getBoundingClientRect();
-  return { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H };
-}
+/** Has the stroke ended before it was painted? It is let go after the next frame, so a quick tap still shows. */
+let ending = false;
 
-stage.addEventListener('pointerdown', (e) => {
-  if (e.target.closest('button,#fsbar,#fsPill,#stats,#errBox')) {
-    return;
-  }
-  const g = pointerToGrid(e);
+/** Painting time still owed from before the stroke began, in 60ths of a second. */
+let owedTime = 0;
+
+/** Start a stroke with the selected tool. `waited` is how long the finger was already down, in milliseconds. */
+export function startStroke(g, waited = 0) {
   if (settings.bhClick && collapseAt(g.x, g.y)) {
     countAction('black-hole');
-    return;
-  }
-  stage.setPointerCapture(e.pointerId);
-  pointer = g;
-  if (tool === 'hole' && erase) {
+  } else if (tool === 'hole' && erase) {
     collapseAt(g.x, g.y);
   } else if (tool === 'hole') {
-    world.holes.push(newHole(pointer.x, pointer.y, K.bhM0));
-    world.totalMass += K.bhM0;
+    newHoleSize = { x: g.x, y: g.y, r: radiusOfMass(K.bhM0) };
+  } else {
+    pointer = g;
+    lastPoint = null;
+    ending = false;
+    owedTime = waited * 0.06;
+  }
+}
+
+/** Carry on a stroke, or resize the new black hole. */
+export function moveStroke(g) {
+  if (newHoleSize) {
+    const across = Math.hypot(g.x - newHoleSize.x, g.y - newHoleSize.y);
+    const least = radiusOfMass(K.bhM0);
+    newHoleSize.r = Math.min(K.bhDragMax, Math.max(least, across / HOLE_RING));
+  } else if (pointer && !ending) {
+    pointer = g;
+  }
+}
+
+/** Forget the new black hole without making it. */
+export function cancelHole() {
+  newHoleSize = null;
+}
+
+/** Finish a stroke, or make the new black hole. Its size sets its mass, so a bigger one pulls harder. */
+export function endStroke() {
+  if (newHoleSize) {
+    const { x, y, r } = newHoleSize;
+    const m = massOfRadius(r);
+    world.holes.push(newHole(x, y, m));
+    world.totalMass += m;
+    newHoleSize = null;
     countAction('black-hole');
   }
-});
-
-stage.addEventListener('pointermove', (e) => {
-  if (pointer) {
-    pointer = pointerToGrid(e);
-  }
-});
-
-const releasePointer = () => (pointer = null);
-
-stage.addEventListener('pointerup', releasePointer);
-
-stage.addEventListener('pointercancel', releasePointer);
+  ending = pointer !== null;
+}
 
 /** Where the current stroke got to last frame. */
 let lastPoint = null;
@@ -162,10 +214,20 @@ function eraseAt(cx, cy, r, f) {
 
 /** Apply the selected tool along the pointer's path. `f` is the length of this frame in 60ths of a second. */
 export function applyTool(f = 1) {
-  if (!pointer || tool === 'hole') {
+  if (!pointer) {
     lastPoint = null;
     return;
   }
+  paint(f + owedTime);
+  owedTime = 0;
+  if (ending) {
+    pointer = lastPoint = null;
+    ending = false;
+  }
+}
+
+/** Paint from where the stroke got to last frame to where it is now. */
+function paint(f) {
   world.untouched = false;
   const r = settings.brush;
   const a = lastPoint || pointer;

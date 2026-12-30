@@ -15,7 +15,8 @@ import { markSaved, readRemembered, remember, showRemember } from './ui/saves.js
 import { countFrame, updateStats } from './ui/stats.js';
 import { readStored } from './ui/storage.js';
 import { setTab } from './ui/tabs.js';
-import { applyTool, paused, pointer, setTool } from './ui/tools.js';
+import { isTouching } from './ui/gestures.js';
+import { applyTool, paused, setTool } from './ui/tools.js';
 
 /** Start the app. `restored` ({P, tool, tab}, all optional) wins over settings remembered in this browser. */
 export function start(restored) {
@@ -72,7 +73,7 @@ function loop(now) {
   }
   try {
     // While paused and untouched, a few frames a second are enough to show changed colors, and save power.
-    if (!paused || pointer || frame % 6 === 0) {
+    if (!paused || isTouching() || frame % 6 === 0) {
       draw();
       countFrame();
     }
