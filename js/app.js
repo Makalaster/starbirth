@@ -1,6 +1,7 @@
 /**
  * Starts everything and runs the animation loop.
  */
+import { follow, isGliding, target } from './follow.js';
 import { buildNeighbors } from './grid.js';
 import { generate } from './physics/fields.js';
 import { step } from './physics/step.js';
@@ -15,7 +16,7 @@ import { markSaved, readRemembered, remember, showRemember } from './ui/saves.js
 import { countFrame, updateStats } from './ui/stats.js';
 import { readStored } from './ui/storage.js';
 import { setTab } from './ui/tabs.js';
-import { isTouching } from './ui/gestures.js';
+import { isTouching, showView } from './ui/gestures.js';
 import { applyTool, paused, setTool } from './ui/tools.js';
 
 /** Start the app. `restored` ({P, tool, tab}, all optional) wins over settings remembered in this browser. */
@@ -72,8 +73,12 @@ function loop(now) {
     showError('simulation', e);
   }
   try {
+    if (target) {
+      follow(f);
+      showView();
+    }
     // While paused and untouched, a few frames a second are enough to show changed colors, and save power.
-    if (!paused || isTouching() || frame % 6 === 0) {
+    if (!paused || isTouching() || isGliding() || frame % 6 === 0) {
       draw();
       countFrame();
     }

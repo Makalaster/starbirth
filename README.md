@@ -56,6 +56,11 @@ from Paint to Move to slide with one finger or the mouse. The wheel zooms in Mov
 mode and in full screen, and Full view goes back. With the Black hole tool, tap for
 a standard hole or drag outward for a bigger, heavier one.
 
+Follow: in Move mode, tap a star, black hole, white hole, pulsar, magnetar or white dwarf and the view stays with it,
+zooming in if needed. When two objects merge it follows what is left. Tapping a star in a crowd follows the whole
+cluster, tapping again picks out that star, and once more goes back to the cluster. Drag, tap empty space or press
+Full view to let go. You can paint while following: the view holds still during a stroke, then catches up.
+
 Full screen: the button on the field's corner or the F key; Esc exits. In full
 screen the field takes your screen's shape, continuing the gas outward, and a
 floating bar gives you swipeable pages of controls (Paint, New field, Settings,

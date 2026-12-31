@@ -495,6 +495,13 @@ main {
   top: 10px;
   bottom: auto;
 }
+
+/* On a phone, "Following" would push the badge over the stats */
+@media (max-width: 600px) {
+  #stage.fs #viewDoing {
+    display: none;
+  }
+}
 #hint {
   position: absolute;
   right: 10px;

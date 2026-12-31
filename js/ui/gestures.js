@@ -1,10 +1,12 @@
 /**
  * Touch and mouse input on the field.
  *
- * One finger or the mouse paints, or slides the view in Move mode. Two fingers pinch to zoom and slide in either
+ * One finger or the mouse paints. In Move mode it slides the view, and a tap follows an object or a star cluster. Two fingers pinch to zoom and slide in either
  * mode. With the Black hole tool, dragging outward sets the hole's size.
  */
 import { canvas, stage } from '../render/canvas.js';
+import { followAt, holdView, stopFollowing, target, targetName, zoomFollowed } from '../follow.js';
+import { W } from '../grid.js';
 import { placeView, resetView, toGrid, view } from '../view.js';
 import { $ } from './dom.js';
 import { cancelHole, endStroke, moving, moveStroke, startStroke, whenMovingChanges } from './tools.js';
@@ -12,17 +14,23 @@ import { cancelHole, endStroke, moving, moveStroke, startStroke, whenMovingChang
 /** How long a first finger waits before it paints, in case a second is about to land for a pinch. */
 const PINCH_WAIT = 70;
 
-/** Moving this far, in screen pixels, means a stroke rather than a pinch, so painting starts at once. */
+/** Moving this far, in screen pixels, means a stroke rather than a pinch, so painting starts at once; in Move mode, a slide rather than a tap. */
 const STROKE_START = 8;
+
+/** How far off a tap may be and still follow something, in screen pixels: more for a finger than for the mouse. */
+const TAP_REACH = { touch: 18, mouse: 10 };
 
 /** Fingers (or the mouse) on the field: where each is now, by pointer id. */
 const down = new Map();
 
-/** What the current touch is doing: null, 'waiting', 'painting', 'sliding', 'pinching' or 'done'. */
+/** What the current touch is doing: null, 'waiting', 'painting', 'tapping', 'sliding', 'pinching' or 'done'. */
 let action = null;
 
 /** A first finger that hasn't started painting yet: where and when it landed, and the timer that starts it. */
 let waiting = null;
+
+/** A press in Move mode that hasn't moved yet: where it landed on screen and on the grid, and how far off it may be. */
+let tap = null;
 
 /** What a slide or pinch holds on to: the grid position under it, and for a pinch its starting width and zoom. */
 let grip = null;
@@ -56,10 +64,27 @@ function pinchShape() {
   };
 }
 
-/** Hold the view by one finger. */
+/** A press in Move mode: a tap if it lifts again in place, or a slide once it moves. */
+function startTap(point, pointerType) {
+  action = 'tapping';
+  const cellsPerPixel = W / view.zoom / canvas.getBoundingClientRect().width;
+  tap = { point, at: gridAt(point), reach: (TAP_REACH[pointerType] ?? TAP_REACH.touch) * cellsPerPixel };
+}
+
+/** Hold the view by one finger, letting go of anything it was following. */
 function startSlide(point) {
+  stopFollowing();
   action = 'sliding';
   grip = { at: gridAt(point) };
+}
+
+/** Zoom around a point of the canvas, or around whatever is being followed. */
+function zoomTo(zoom, at, point) {
+  if (target) {
+    zoomFollowed(zoom);
+  } else {
+    placeView(zoom, at, ...point);
+  }
 }
 
 /** Turn whatever one finger was doing into a pinch. */
@@ -71,6 +96,7 @@ function startPinch() {
     cancelHole();
     endStroke();
   }
+  holdView(false);
   const { middle, width } = pinchShape();
   action = 'pinching';
   grip = { at: gridAt(middle), width, zoom: view.zoom };
@@ -83,12 +109,15 @@ stage.addEventListener('pointerdown', (e) => {
   stage.setPointerCapture(e.pointerId);
   const point = { clientX: e.clientX, clientY: e.clientY };
   down.set(e.pointerId, point);
+
+  // Painting on a view that slides along underneath would smear, so it waits until the stroke is done
+  holdView(!moving);
   if (down.size === 2) {
     startPinch();
   } else if (down.size > 2) {
     return;
   } else if (moving) {
-    startSlide(point);
+    startTap(point, e.pointerType);
   } else if (e.pointerType === 'touch') {
     action = 'waiting';
     waiting = { point, since: performance.now(), timer: setTimeout(startWaiting, PINCH_WAIT) };
@@ -110,13 +139,19 @@ stage.addEventListener('pointermove', (e) => {
   ) {
     startWaiting();
   }
+  if (
+    action === 'tapping' &&
+    Math.hypot(point.clientX - tap.point.clientX, point.clientY - tap.point.clientY) > STROKE_START
+  ) {
+    startSlide(point);
+  }
   if (action === 'painting') {
     moveStroke(gridAt(point));
   } else if (action === 'sliding') {
     placeView(view.zoom, grip.at, ...onCanvas(point));
   } else if (action === 'pinching') {
     const { middle, width } = pinchShape();
-    placeView((grip.zoom * width) / grip.width, grip.at, ...onCanvas(middle));
+    zoomTo((grip.zoom * width) / grip.width, grip.at, onCanvas(middle));
   }
   showView();
 });
@@ -141,9 +176,13 @@ function release(e) {
     }
     endStroke();
   }
+  if (action === 'tapping' && !cancelled) {
+    followAt(tap.at.x, tap.at.y, tap.reach);
+  }
   if (action === 'pinching' && down.size < 2) {
     // The finger left over from a pinch slides the view in Move mode. In Paint it does nothing, so it can't leave a mark.
-    if (moving && down.size) {
+    // Nor does it while following, or lifting one finger just before the other would let go.
+    if (moving && down.size && !target) {
       startSlide([...down.values()][0]);
     } else {
       action = 'done';
@@ -152,8 +191,10 @@ function release(e) {
     startPinch();
   }
   if (!down.size) {
-    action = grip = null;
+    action = grip = tap = null;
+    holdView(false);
   }
+  showView();
 }
 
 stage.addEventListener('pointerup', release);
@@ -170,23 +211,37 @@ stage.addEventListener(
     }
     e.preventDefault();
     const amount = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
-    placeView(view.zoom * Math.exp(-amount * (e.ctrlKey ? 0.01 : 0.0015)), gridAt(e), ...onCanvas(e));
+    zoomTo(view.zoom * Math.exp(-amount * (e.ctrlKey ? 0.01 : 0.0015)), gridAt(e), onCanvas(e));
     showView();
   },
   { passive: false },
 );
 
-/** Show the badge while the view is zoomed or in Move mode, so neither can be forgotten. */
+/** Change an element's text, only if it is different, since this runs every frame. */
+function setText(id, text) {
+  if ($(id).textContent !== text) {
+    $(id).textContent = text;
+  }
+}
+
+/** Show the badge while the view is zoomed, following or in Move mode, so none of them can be forgotten. */
 export function showView() {
   const zoomed = view.zoom > 1.005;
-  $('viewBadge').hidden = !zoomed && !moving;
-  $('viewText').textContent =
-    (moving ? 'Move' : 'Zoom') + (zoomed ? ` ${view.zoom.toFixed(1)}×` : ': pinch or scroll to zoom');
-  $('viewReset').hidden = !zoomed;
+  // The first part is left out where there is no room for it (see style.css)
+  const a = target?.members ? '' : target && targetName().startsWith('o') ? 'an ' : 'a ';
+  setText('viewDoing', target ? `Following ${a}` : '');
+  setText(
+    'viewWhat',
+    (target ? targetName() : moving ? 'Move' : 'Zoom') +
+      (zoomed ? ` ${view.zoom.toFixed(1)}×` : target ? '' : ': tap to follow, pinch to zoom'),
+  );
+  $('viewBadge').hidden = !zoomed && !moving && !target;
+  $('viewReset').hidden = !zoomed && !target;
 }
 
 /** Go back to the whole field. */
 export function showWholeField() {
+  stopFollowing();
   resetView();
   showView();
 }

@@ -1,5 +1,6 @@
 /** A handle on the running simulation for tests and for experimenting in the browser console. */
 import { K } from './constants.js';
+import * as following from './follow.js';
 import { H, N, W, buildNeighbors, gas, heat, splat, vx, vy } from './grid.js';
 import { collapseAt, newHole } from './physics/black-holes.js';
 import { generate, regrid } from './physics/fields.js';
@@ -31,6 +32,7 @@ function addPulsar(x, y) {
 
 window.starbirth = {
   view,
+  following,
   P: settings,
   K,
   world,

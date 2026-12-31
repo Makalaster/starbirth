@@ -4,6 +4,13 @@ Versions follow [semantic versioning](https://semver.org): the first number goes
 saved by older versions stop working, the second when something is added or changed, and the third
 for fixes alone.
 
+## 1.4.0 (unreleased)
+
+- Tap a star, black hole or other object in Move mode to follow it as it drifts. If it merges or
+  turns into something else, the view stays with the result.
+- Tap a crowd of stars to follow the whole cluster. Tap again to pick out one star, or tap empty space
+  or drag to let go.
+
 ## 1.3.0 (2026-12-31)
 
 - Pinch to zoom in and slide around the field, or use the mouse wheel in full screen and Move mode.

@@ -22,6 +22,7 @@ import { hazeB, hazeG, hazeR, ramp, voidB, voidG, voidR } from './colors.js';
 import { drawCollisions, drawHoles, drawWhiteHoles } from './holes.js';
 import { drawObjects, drawPulsars } from './objects.js';
 import { drawGlowingStars, drawPlainStars } from './stars.js';
+import { target } from '../follow.js';
 import { settings } from '../settings.js';
 import { showError } from '../ui/errors.js';
 import { HOLE_RING, erase, newHoleSize, pointer } from '../ui/tools.js';
@@ -100,6 +101,9 @@ export function draw() {
     }
     if (world.holes.some((b) => b.cw)) {
       drawCollisions(sx, sy);
+    }
+    if (target) {
+      drawFollowed(sx, sy);
     }
     if (pointer) {
       drawBrush(sx, sy);
@@ -226,6 +230,22 @@ function drawRipples(sx, sy) {
       ctx.stroke();
     });
   }
+}
+
+/**
+ * A thin ring around what is being followed, dashed for a cluster. It is bright at first, to show what was picked, then
+ * faint enough not to spoil the picture.
+ */
+function drawFollowed(sx, sy) {
+  const bright = Math.max(0.22, 0.95 - target.since / 100);
+  const px = canvas.width / Math.max(1, canvas.clientWidth) / view.zoom;
+  ctx.strokeStyle = `rgba(150,235,255,${bright.toFixed(2)})`;
+  ctx.lineWidth = 1.5 * px;
+  ctx.setLineDash(target.members ? [6 * px, 5 * px] : []);
+  ctx.beginPath();
+  ctx.arc(target.x * sx, target.y * sy, Math.max(target.r * 1.35 * sx, 11 * px), 0, 6.283);
+  ctx.stroke();
+  ctx.setLineDash([]);
 }
 
 /** Outline of the brush under the pointer: red when removing. */
