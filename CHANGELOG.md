@@ -9,7 +9,8 @@ for fixes alone.
 - Pinch to zoom in and slide around the field, or use the mouse wheel in full screen and Move mode.
 - New **Paint** and **Move** switch: in Move, dragging slides the view instead of painting.
 - Drag outward with the Black hole tool to choose the hole's size. Bigger holes are heavier and pull
-  harder. A tap still makes the standard one.
+  harder, up to about the mass of all the gas in a new field. A tap still makes the standard one.
+- Very big black holes no longer starve while there is still gas around them.
 
 ## 1.2.2 (2026-12-29)
 

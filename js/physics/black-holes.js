@@ -120,9 +120,12 @@ export function ageHoles() {
       let g = 0;
       let n = 0;
       const R = K.bhReach;
+
+      // A hole wider than the nearest of these points looks further out, or it would count its own empty inside
+      const out = Math.max(0, holeRadius(b) - R * 0.35);
       for (let k = 0; k < 24; k++) {
         const a = k * 0.2618;
-        const r = R * (0.35 + (0.65 * ((k * 7) % 24)) / 23);
+        const r = out + R * (0.35 + (0.65 * ((k * 7) % 24)) / 23);
         g += sampleField(gas, b.x + Math.cos(a) * r, b.y + Math.sin(a) * r);
         n++;
       }

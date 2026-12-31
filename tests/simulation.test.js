@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { beforeEach, test } from 'node:test';
-import { gas, heat, sumOf, vx } from '../js/grid.js';
-import { newHole } from '../js/physics/black-holes.js';
+import { K } from '../js/constants.js';
+import { H, W, gas, heat, sumOf, vx } from '../js/grid.js';
+import { ageHoles, massOfRadius, newHole } from '../js/physics/black-holes.js';
 import { generate, regrid } from '../js/physics/fields.js';
 import { addStar } from '../js/physics/stars.js';
 import { step } from '../js/physics/step.js';
@@ -102,6 +103,21 @@ test('Conserve mass holds the total steady', () => {
   }
   const after = sumOf(gas) + starGasTotal() + holeMass();
   assert.ok(Math.abs(after / before - 1) < 0.01, `${before} became ${after}`);
+});
+
+test('the largest hole made by dragging finds the gas around it, instead of counting its own empty inside', () => {
+  settings.rogue = 0;
+  generate('flat');
+  const r = K.bhDragMax;
+  for (let i = 0; i < gas.length; i++) {
+    gas[i] = Math.hypot((i % W) - W / 2, ((i / W) | 0) - H / 2) < r - 1 ? 0 : 1;
+  }
+  world.totalMass = sumOf(gas);
+  const hole = newHole(W / 2, H / 2, massOfRadius(r));
+  hole.age = 299;
+  world.holes.push(hole);
+  ageHoles();
+  assert.ok(hole.food > 0.99, `food ${hole.food}`);
 });
 
 test('two nearby black holes merge into one with their combined mass', () => {
