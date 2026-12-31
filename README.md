@@ -180,6 +180,8 @@ The version number lives in `js/version.js` and `package.json`; `CHANGELOG.md` l
 version changed. `npm run stamp` puts the version in the address of every file the page loads, so
 browsers never mix a new version with files saved from an old one.
 
+`tools/` has the scripts that bundle the game into a single page (`npm run artifact`) and film the videos.
+
 Add `?debug` to the address to get `window.starbirth` in the browser console, for stepping
 the simulation, placing objects and changing constants while it runs.
 
