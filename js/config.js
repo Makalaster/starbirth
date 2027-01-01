@@ -42,7 +42,7 @@ export const SLIDERS = {
   nsChance: { label: 'Merge chance', min: 0, max: 1, step: 0.01, initial: 0.3 },
   nsHole: { label: 'Leaves a black hole', min: 0, max: 1, step: 0.01, initial: 0.3 },
   qFeed: { label: 'Feeding threshold', min: 1, max: 200, step: 1, initial: 20, curve: 'sq' },
-  speed: { label: 'Sim speed', min: 1, max: 6, step: 1, initial: 2 },
+  speed: { label: 'Sim speed', min: 1, max: 6, step: 1, initial: 3 },
   opacity: { label: 'Gas opacity', min: 0, max: 1, step: 0.01, initial: 0.85 },
 };
 
@@ -81,6 +81,7 @@ export const TOGGLES = {
   wrap: { label: 'Wrap edges', on: false },
   showStats: { label: 'Stats', on: true },
   glow: { label: 'Star glow', on: true },
+  starTint: { label: 'Tint stars to match the palette', on: false },
   keepAwake: { label: 'Keep screen on in full screen', on: true },
   showVec: { label: 'Vortex vectors', on: false },
   showQuad: { label: 'Quad tree', on: false },
@@ -298,7 +299,7 @@ export const BAR_ITEMS = [
   }).flatMap(([group, ids]) =>
     ids.map((id) => ({ id, page: 'Settings', group, label: id === 'rand:go' ? 'Randomize' : undefined })),
   ),
-  ...['showStats', 'glow', 'showVec', 'showQuad', 'showContour', 'keepAwake'].map((k) => ({
+  ...['showStats', 'glow', 'starTint', 'showVec', 'showQuad', 'showContour', 'keepAwake'].map((k) => ({
     id: 'tg:' + k,
     page: 'View',
   })),
@@ -345,6 +346,7 @@ export const SHORT_LABELS = {
   qFeed: 'Quasar threshold',
   vortexP: 'Vortex pressure',
   keepAwake: 'Keep screen on',
+  starTint: 'Tint stars',
   pnBend: 'Holes bend shells',
   pnFeed: 'Holes eat shells',
   pnWhite: 'White holes flatten shells',

@@ -45,7 +45,7 @@ as it heats.
   and set how long holes
   live. A dying hole flickers and shrinks, then bursts, throwing all its mass
   back out as a hot shell that slams into the gas around it.
-- **Look:** stats (tap the panel's header to fold it down to the star count), star glow, vortex vectors, quad tree and contour overlays;
+- **Look:** stats (tap the panel's header to fold it down to the star count), star glow, stars tinted to match the palette, vortex vectors, quad tree and contour overlays;
   gas opacity; color pickers and palettes; and which controls the full-screen
   bar shows.
 - **Save:** copy your settings as text and paste them back later; restore

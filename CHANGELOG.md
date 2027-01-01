@@ -14,6 +14,10 @@ for fixes alone.
   converted, so nothing changes in them.
 - The settings sections you leave open are still open next time.
 - Report an issue shows only on the official site, not in copies of the project.
+- New **Tint stars to match the palette** switch in the Look tab, off by default. Stars take the gas
+  colors you picked, from cool gas for the coolest stars to hot gas for the hottest.
+- New visitors start at Sim speed 3 instead of 2. Saved settings keep their own speed. If it stutters
+  on your phone, turn Sim speed down in the Play tab.
 
 ## 1.4.0 (2026-12-31)
 

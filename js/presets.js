@@ -19,6 +19,7 @@ const LEFT_ALONE = new Set([
   'opacity',
   'showStats',
   'glow',
+  'starTint',
   'keepAwake',
   'showVec',
   'showQuad',

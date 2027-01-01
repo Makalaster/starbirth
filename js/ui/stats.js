@@ -5,6 +5,7 @@ import { SPECTRAL_CLASSES, spectralClass } from '../config.js';
 import { K } from '../constants.js';
 import { H, N, W, gas, heat } from '../grid.js';
 import { canvas, ctx } from '../render/canvas.js';
+import { classColors, giantColor } from '../render/colors.js';
 import { fieldCtx } from '../render/draw.js';
 import { settings } from '../settings.js';
 import { $ } from './dom.js';
@@ -185,7 +186,7 @@ export function updateStats() {
       .filter(([, n]) => n)
       .map(([k, n, text = n]) => statRow(k, text))
       .join('') +
-    SPECTRAL_CLASSES.map((c, k) => bar(c.name, m.cnt[k], c.color)).join('') +
-    (settings.redGiants ? bar('RG', m.giants, '#ff5a3a') : '') +
+    SPECTRAL_CLASSES.map((c, k) => bar(c.name, m.cnt[k], classColors[k])).join('') +
+    (settings.redGiants ? bar('RG', m.giants, settings.starTint ? giantColor : '#ff5a3a') : '') +
     (showDiagnostics ? diagnosticsHTML() : '');
 }

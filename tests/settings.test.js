@@ -59,6 +59,12 @@ test('full-screen bars nobody has rearranged gain the presets', () => {
   assert.deepEqual(upgradeSettings({ sv: 6, fsItems: before }).fsItems, before);
 });
 
+test('saved settings keep their own speed when the default changes', () => {
+  assert.equal(DEFAULTS.speed, 3);
+  loadSettings({ ...DEFAULTS, sv: 4, speed: 2 });
+  assert.equal(settings.speed, 2);
+});
+
 test('bad values cannot get into the settings', () => {
   loadSettings({
     sv: SETTINGS_VERSION,

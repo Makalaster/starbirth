@@ -2,20 +2,11 @@
  * Builds the panel's sliders, toggles and color pickers, and keeps them in line with the settings.
  */
 import { countAction } from '../visits.js';
-import {
-  COLORS,
-  MIX_PRESETS,
-  PALETTES,
-  PERCENT,
-  SLIDERS,
-  SPECTRAL_CLASSES,
-  STAR_CLASSES,
-  TOGGLES,
-} from '../config.js';
+import { COLORS, MIX_PRESETS, PALETTES, PERCENT, SLIDERS, STAR_CLASSES, TOGGLES } from '../config.js';
 import { buildNeighbors } from '../grid.js';
 import { generate } from '../physics/fields.js';
 import { armsBuilt, buildCenter } from '../physics/vortex.js';
-import { buildColorRamp } from '../render/colors.js';
+import { buildColorRamp, buildStarColors, classColors } from '../render/colors.js';
 import { settings } from '../settings.js';
 import { buildBar, updateBarChooser, refreshBar } from './control-bar.js';
 import { $ } from './dom.js';
@@ -232,7 +223,7 @@ function dimUnusedObjects() {
   }
 }
 
-$('dispSl').innerHTML = sliderHTML(['opacity']);
+$('dispSl').innerHTML = sliderHTML(['opacity']) + toggleHTML(['starTint']);
 
 const subNote = (id, text) => `<p class="note sub" id="${id}">${text}</p>`;
 const subSlider = (id, k) => `<div class="sub" id="${id}">${sliderHTML([k])}</div>`;
@@ -344,6 +335,7 @@ export function syncUI() {
     $('k_' + k).value = settings[k];
   }
   updateMix();
+  showStarColors();
   if (armsBuilt !== settings.arms) {
     buildCenter();
   }
@@ -374,6 +366,10 @@ for (const k in TOGGLES) {
     if (k === 'keepAwake') {
       updateWakeLock();
     }
+    if (k === 'starTint') {
+      buildStarColors();
+      showStarColors();
+    }
     if (k === 'wrap') {
       buildNeighbors();
     }
@@ -387,6 +383,7 @@ for (const k in COLORS) {
   $('k_' + k).addEventListener('input', (e) => {
     settings[k] = e.target.value;
     buildColorRamp();
+    showStarColors();
     showSettingsText();
   });
 }
@@ -407,9 +404,14 @@ $('pals').addEventListener('click', (e) => usePalette(e.target.dataset?.p));
 // ---- Star mix ----
 
 $('mixBox').innerHTML = STAR_CLASSES.map(
-  (c, i) =>
-    `<label class="mx"><span>${c.name}</span><i style="background:${SPECTRAL_CLASSES[i].color}"></i><input type="range" id="x_${c.name}" min="0" max="100" step="0.5" aria-label="${c.name} share"><output id="xo_${c.name}"></output></label>`,
+  (c) =>
+    `<label class="mx"><span>${c.name}</span><i id="xc_${c.name}"></i><input type="range" id="x_${c.name}" min="0" max="100" step="0.5" aria-label="${c.name} share"><output id="xo_${c.name}"></output></label>`,
 ).join('');
+
+/** Show each class in the color its stars have on the field. */
+function showStarColors() {
+  STAR_CLASSES.forEach((c, i) => ($('xc_' + c.name).style.background = classColors[i]));
+}
 
 $('mixPre').innerHTML = Object.keys(MIX_PRESETS)
   .map((n) => `<button data-m="${n}">${n}</button>`)

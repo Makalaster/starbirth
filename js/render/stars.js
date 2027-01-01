@@ -1,10 +1,11 @@
 /**
  * Stars and flashes, with and without glow.
  */
-import { SPECTRAL_CLASSES, spectralClass } from '../config.js';
+import { spectralClass } from '../config.js';
 import { K } from '../constants.js';
 import { ctx, drawWrapped, fillCircle } from './canvas.js';
-import { temperatureToRGB } from './colors.js';
+import { classColors, giantColor, starColor, starColorsBuilt } from './colors.js';
+import { settings } from '../settings.js';
 import { world } from '../world.js';
 
 /** Number of star sprites, spaced evenly across temperatures. */
@@ -23,14 +24,18 @@ function spriteFor(T) {
 
 let starSprites = null;
 
+/** The star colors the sprites were drawn with. */
+let spritesBuilt = -1;
+
 /** Pre-draw one soft glowing dot per star temperature, so drawing a star is a single image copy. */
 function buildSprites() {
+  spritesBuilt = starColorsBuilt;
   starSprites = document.createElement('canvas');
   starSprites.width = 64 * SPRITE_COUNT;
   starSprites.height = 64;
   const c = starSprites.getContext('2d');
   for (let b = 0; b < SPRITE_COUNT; b++) {
-    const [r, g, bl] = temperatureToRGB(2600 * Math.pow(42000 / 2600, b / (SPRITE_COUNT - 1)));
+    const [r, g, bl] = starColor(2600 * Math.pow(42000 / 2600, b / (SPRITE_COUNT - 1)));
     c.save();
     c.translate(b * 64, 0);
     const gr = c.createRadialGradient(32, 32, 0, 32, 32, 31);
@@ -44,10 +49,11 @@ function buildSprites() {
   }
 }
 
-buildSprites();
-
 /** Star glow on: soft sprites that add light where they overlap, and glowing flashes. */
 export function drawGlowingStars(sx, sy) {
+  if (spritesBuilt !== starColorsBuilt) {
+    buildSprites();
+  }
   ctx.globalCompositeOperation = 'lighter';
   for (const s of world.stars) {
     const fade = (s.giant ? 0.9 : Math.min(1, s.age / 12)) * (0.4 + 0.6 * Math.min(1, s.m / 1.5));
@@ -106,12 +112,14 @@ export function drawPlainStars(sx, sy) {
   // Red giants: swollen, with a soft halo
   for (const s of world.stars) {
     if (s.giant) {
-      ctx.fillStyle = 'rgba(255,90,58,.28)';
+      ctx.fillStyle = settings.starTint ? giantColor : 'rgb(255,90,58)';
+      ctx.globalAlpha = 0.28;
       fillCircle(s.x * sx, s.y * sy, ds * 2.2);
     }
   }
+  ctx.globalAlpha = 1;
   for (const s of world.stars) {
-    ctx.fillStyle = s.giant ? '#ff6a45' : SPECTRAL_CLASSES[spectralClass(s.T)].color;
+    ctx.fillStyle = s.giant ? giantColor : classColors[spectralClass(s.T)];
     const z = s.giant ? ds * 2.4 : ds * (s.m >= 2 ? 1.4 : 1);
     ctx.fillRect(s.x * sx - z / 2, s.y * sy - z / 2, z, z);
   }

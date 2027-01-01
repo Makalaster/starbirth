@@ -35,7 +35,7 @@ SCENE = """() => {
         s.addHole(W * 0.4, W * 0.5, 70);
         s.addHole(W * 0.62, W * 0.46, 45);
       }
-      // Four steps a frame is Sim speed 2, the default
+      // Four steps a frame is Sim speed 2
       for (let j = 0; j < 4; j++) s.step();
     }
     s.draw();
