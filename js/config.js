@@ -181,7 +181,7 @@ export const PRESETS = {
 
   // Starts with holes already feeding. New ones form often and burst soon, so there is nearly always one at work. No white
   // holes: a giant that turned into one would leave the field without black holes for half a minute.
-  // Swelling gas with nothing burning it off keeps feeding the holes, so they grow far past their usual size.
+  // Swelling gas keeps feeding the holes, so they grow far past their usual size. Stars burn some of it off, by default.
   feast: {
     name: 'Black hole feast',
     about: 'Giant holes gorge, fire beams, merge and burst',
@@ -195,8 +195,7 @@ export const PRESETS = {
       whites: false,
       conserve: false,
       oGas: true,
-      swell: 2,
-      burn: false,
+      swell: 1.5,
       thinG: true,
       pnChance: 0.2,
     },
