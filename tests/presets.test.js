@@ -58,6 +58,22 @@ test('going back restores the scene from before', () => {
   assert.ok(sameScene(own, currentScene()));
 });
 
+test('the feast starts with black holes that are soon feeding', () => {
+  use('feast');
+  generate('feast');
+  assert.ok(world.holes.length >= 5);
+  for (let i = 0; i < 120; i++) {
+    step();
+  }
+  assert.ok(world.holes.some((b) => b.q > 0));
+});
+
+test('every preset says what it does in a few words', () => {
+  for (const [id, { about }] of Object.entries(PRESETS)) {
+    assert.ok(about.length > 10 && about.length < 50, id);
+  }
+});
+
 test('every preset starts and runs', () => {
   for (const [id, { field }] of Object.entries(PRESETS)) {
     use(id);

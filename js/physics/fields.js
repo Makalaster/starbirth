@@ -4,6 +4,7 @@
 import { GAS_MEAN } from '../config.js';
 import { K } from '../constants.js';
 import { H, N, W, blur, gas, heat, sampleField, scratchA, scratchB, setGridSize, vx, vy } from '../grid.js';
+import { newHole } from './black-holes.js';
 import { addStar, randomStarMass } from './stars.js';
 import { buildCenter } from './vortex.js';
 import { fineGrain, layeredNoise, reseed, seededRandom } from '../random.js';
@@ -53,6 +54,20 @@ const generators = {
     for (let k = 0; k < 400; k++) {
       const s = addStar(seededRandom() * W, seededRandom() * H, randomStarMass());
       s.age = seededRandom() * s.life * 0.9;
+    }
+  },
+  feast() {
+    // A nebula with black holes already in it, spread out so that they feed for a while before they meet
+    generators.neb();
+    for (const m of FEAST_HOLES) {
+      let x;
+      let y;
+      let tries = 0;
+      do {
+        x = W * (0.1 + 0.8 * seededRandom());
+        y = H * (0.1 + 0.8 * seededRandom());
+      } while (world.holes.some((b) => Math.hypot(b.x - x, b.y - y) < FEAST_GAP) && ++tries < 50);
+      world.holes.push(newHole(x, y, m));
     }
   },
   bang() {
@@ -145,6 +160,12 @@ const generators = {
     setMeanGas(GAS_MEAN);
   },
 };
+
+/** Mass of each black hole that the Black hole feast preset starts with: one giant and its smaller rivals. */
+const FEAST_HOLES = [900, 220, 160, 110, 80, 60];
+
+/** Least distance between them, in cells. */
+const FEAST_GAP = 45;
 
 /** Stretch space outward from the center by a factor, keeping the total gas the same. */
 export function stretch(f) {

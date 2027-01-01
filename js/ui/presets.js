@@ -44,12 +44,14 @@ export function usePreset(id) {
 $('presets').insertAdjacentHTML(
   'afterbegin',
   Object.entries(PRESETS)
-    .map(([id, { name }]) => `<button data-preset="${id}">${name}</button>`)
+    .map(
+      ([id, { name, about }]) => `<button data-preset="${id}"><b>${name}</b><span>${about}</span></button>`,
+    )
     .join(''),
 );
 
 $('presets').addEventListener('click', (e) => {
-  const id = e.target.dataset?.preset;
+  const id = e.target.closest('[data-preset]')?.dataset.preset;
   if (id) {
     usePreset(id);
   }

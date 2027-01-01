@@ -1,7 +1,16 @@
 /**
  * The full-screen control bar. Each control drives the matching one in the panel, so every side effect stays in one place.
  */
-import { BAR_ITEMS, BAR_PAGES, COLORS, PALETTES, SHORT_LABELS, SLIDERS, TOGGLES } from '../config.js';
+import {
+  BAR_ITEMS,
+  BAR_PAGES,
+  COLORS,
+  PALETTES,
+  PRESETS,
+  SHORT_LABELS,
+  SLIDERS,
+  TOGGLES,
+} from '../config.js';
 import { step } from '../physics/step.js';
 import { DEFAULTS, settings } from '../settings.js';
 import { CHEVRON, formatValue, isCurved, usePalette } from './controls.js';
@@ -324,6 +333,9 @@ $('fsPages').addEventListener('click', (e) => {
     $('c_' + k).click();
   } else if (kind === 'preset') {
     usePreset(k);
+
+    // There's no room for descriptions on the buttons here, so say what this one does until the page changes.
+    $('fsTitle').textContent = PRESETS[k].about;
   } else if (kind === 'rand') {
     randomize();
   } else if (kind === 'pal') {

@@ -132,14 +132,15 @@ export const MIX_PRESETS = {
 /** Star mix settings from a list of shares, in class order from O to M. */
 const starMix = (...shares) => Object.fromEntries(STAR_CLASSES.map((c, i) => ['mix' + c.name, shares[i]]));
 
-/** Presets for the whole simulation, by id: its name, the field it starts (see generators in fields.js) and the settings it changes. */
+/** Presets for the whole simulation, by id: its name, a few words for its button, the field it starts (see generators in fields.js) and the settings it changes. */
 export const PRESETS = {
   // The defaults: the way back to the usual simulation.
-  standard: { name: 'Standard', field: 'neb', changes: {} },
+  standard: { name: 'Standard', about: 'The usual mix of everything', field: 'neb', changes: {} },
 
   // Small, cool, long-lived stars, so little disturbs the gas and it stays blue.
   calm: {
     name: 'Calm nebula',
+    about: 'Cool blue gas and small, long-lived stars',
     field: 'neb',
     changes: {
       ...starMix(0, 0, 0.5, 4, 10, 20, 65.5),
@@ -157,6 +158,7 @@ export const PRESETS = {
   // Many massive stars that die young in big blasts. Fewer nebula shells, so the blasts aren't hidden.
   storm: {
     name: 'Nova storm',
+    about: 'Massive stars that die young in big blasts',
     field: 'neb',
     changes: { ...starMix(3, 12, 15, 18, 20, 17, 15), nova: 0.35, life: 0.6, pnChance: 0.15 },
   },
@@ -164,32 +166,41 @@ export const PRESETS = {
   // A strong center vortex, and little else to break up its arms.
   spiral: {
     name: 'Spiral galaxy',
+    about: 'Gas and stars wind into spiral arms',
     field: 'neb',
     changes: { vortexG: 10, arms: 3, vortexP: 130, eddy: 0.1, gasDiss: 50, pnChance: 0.15, jets: false },
   },
 
   // Drifting waves, with fewer nebula shells to cut across the ribbons.
-  ribbons: { name: 'Drifting ribbons', field: 'neb', changes: { waves: true, pnChance: 0.3 } },
+  ribbons: {
+    name: 'Drifting ribbons',
+    about: 'Waves of heat sweep gas into long ribbons',
+    field: 'neb',
+    changes: { waves: true, pnChance: 0.3 },
+  },
 
-  // Holes form often, fire beams easily and burst soon enough to hand their gas back for the next round.
+  // Starts with holes already feeding. New ones form often and burst soon, so there is nearly always one at work. No white
+  // holes: a giant that turned into one would leave the field without black holes for half a minute.
   feast: {
     name: 'Black hole feast',
-    field: 'neb',
+    about: 'Giant holes gorge, fire beams, merge and burst',
+    field: 'feast',
     changes: {
       bhSpont: true,
-      bhChance: 0.45,
-      bhLife: 35,
-      rogue: 0.3,
-      qFeed: 5,
-      whChance: 0.6,
+      bhChance: 1,
+      bhLife: 20,
+      rogue: 0.2,
+      qFeed: 2,
+      whites: false,
       thinG: true,
-      pnChance: 0.4,
+      pnChance: 0.2,
     },
   },
 
   // Plenty of stars heavy enough to leave pulsars, magnetars and white dwarfs, which then meet and explode.
   graveyard: {
     name: 'Star graveyard',
+    about: 'Pulsars, magnetars and white dwarfs collide',
     field: 'star',
     changes: {
       ...starMix(1, 5, 8, 22, 25, 19, 20),
