@@ -36,6 +36,21 @@ test('saved full-screen bars with paint tools gain the Remove button', () => {
   ]);
 });
 
+test('Cull red giants becomes Red giants, with the opposite meaning', () => {
+  assert.equal(DEFAULTS.redGiants, false);
+  loadSettings({ sv: 4, cull: false, fsItems: ['step', 'tg:cull', 'tg:wrap'] });
+  assert.equal(settings.redGiants, true);
+  assert.deepEqual(settings.fsItems, ['step', 'tg:redGiants', 'tg:wrap']);
+  loadSettings({ sv: 4, cull: true });
+  assert.equal(settings.redGiants, false);
+
+  // Loading the result again must not flip it back.
+  loadSettings({ sv: 4, cull: false });
+  loadSettings(JSON.parse(JSON.stringify(settings)));
+  assert.equal(settings.redGiants, true);
+  assert.ok(!('cull' in settings));
+});
+
 test('bad values cannot get into the settings', () => {
   loadSettings({
     sv: SETTINGS_VERSION,

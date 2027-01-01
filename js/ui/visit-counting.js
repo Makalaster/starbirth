@@ -1,8 +1,8 @@
 /**
- * The visit counting section of the Save tab, and the footer line that points to it. Both stay hidden wherever
- * visits aren't counted.
+ * The visit counting section of the Save tab, and the footer. The section, and the footer line that points to it, stay
+ * hidden wherever visits aren't counted.
  */
-import { canCount, countAction, setCounting } from '../visits.js';
+import { canCount, countAction, isOfficialSite, setCounting } from '../visits.js';
 import { $ } from './dom.js';
 import { readStored, removeStored, writeStored } from './storage.js';
 import { setTab } from './tabs.js';
@@ -28,6 +28,10 @@ $('countMe').onchange = (e) => {
   }
   setCounting(e.target.checked);
 };
+
+// A copy may have been changed, so its problems shouldn't be reported to this project. The link starts out visible, so
+// that it is still there on the official site if this code ever fails to run.
+$('report').hidden = !isOfficialSite();
 
 $('kofi').addEventListener('click', () => countAction('ko-fi'));
 

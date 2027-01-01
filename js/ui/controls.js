@@ -76,7 +76,7 @@ const featureHTML = ([k, note, sliders = [], children = []]) => {
     (sliders.length ? `<div>${sliderHTML(sliders)}</div>` : '') +
     children.map(featureHTML).join('');
   const arrow =
-    `<button class="unfold" aria-expanded="false" aria-controls="in_${k}" ` +
+    `<button class="unfold" data-section="${k}" aria-expanded="false" aria-controls="in_${k}" ` +
     `aria-label="${TOGGLES[k].label}: details and options">${CHEVRON}</button>`;
   return (
     `<div class="obj" data-ck="${k}"><div class="objrow">${toggleHTML([k])}${inside ? arrow : ''}</div>` +
@@ -86,7 +86,7 @@ const featureHTML = ([k, note, sliders = [], children = []]) => {
 
 /** HTML for a folding group with a title but no toggle of its own. */
 const groupHTML = (title, inside) =>
-  `<details class="group"><summary>${title}${CHEVRON}</summary><div class="kids">${inside}</div></details>`;
+  `<details class="group" data-section="${title}"><summary>${title}${CHEVRON}</summary><div class="kids">${inside}</div></details>`;
 
 // ---- Build the panel ----
 
@@ -249,7 +249,11 @@ $('fieldCks').innerHTML =
     'Each new star burns some of the gas around it for good, so the field slowly thins. With hot gas swelling too, the total rises and falls with the heat, as in the original.',
   ) +
   subSlider('burnSl', 'burnRate') +
-  toggleHTML(['cull', 'wrap']);
+  featureHTML([
+    'redGiants',
+    'Medium stars swell up and turn red near the end of their lives, and last a little longer. Off: they skip this stage.',
+  ]) +
+  toggleHTML(['wrap']);
 $('ck_oGas').classList.add('sub');
 $('ck_burn').classList.add('sub');
 
@@ -349,17 +353,6 @@ export function syncUI() {
 }
 
 // ---- React to the panel ----
-
-// Arrows beside toggles fold their details in and out. (Groups are <details>, which the browser handles.)
-document.querySelector('aside').addEventListener('click', (e) => {
-  const arrow = e.target.closest('.unfold');
-  if (!arrow) {
-    return;
-  }
-  const open = arrow.getAttribute('aria-expanded') !== 'true';
-  arrow.setAttribute('aria-expanded', open);
-  $(arrow.getAttribute('aria-controls')).hidden = !open;
-});
 
 for (const k in SLIDERS) {
   $('s_' + k).addEventListener('input', (e) => {

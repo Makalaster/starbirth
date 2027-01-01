@@ -66,6 +66,15 @@ export function upgradeSettings(saved) {
     }
   }
 
+  // Version 5 turned "Cull red giants" into "Red giants", which means the opposite, here and on the full-screen bar.
+  if ('cull' in o && !('redGiants' in o)) {
+    o.redGiants = !o.cull;
+  }
+  delete o.cull;
+  if (Array.isArray(o.fsItems)) {
+    o.fsItems = o.fsItems.map((id) => (id === 'tg:cull' ? 'tg:redGiants' : id));
+  }
+
   // Saves from before drifting waves always used the usual physics.
   if (!('waves' in o)) {
     o.waves = false;
@@ -124,7 +133,7 @@ settings.fsItems = [
   'rand:go',
 ];
 
-export const SETTINGS_VERSION = 4;
+export const SETTINGS_VERSION = 5;
 
 settings.sv = SETTINGS_VERSION;
 

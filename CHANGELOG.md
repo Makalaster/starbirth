@@ -4,6 +4,14 @@ Versions follow [semantic versioning](https://semver.org): the first number goes
 saved by older versions stop working, the second when something is added or changed, and the third
 for fixes alone.
 
+## 1.5.0 (unreleased)
+
+- "Cull red giants" is now **Red giants**, off by default. Turn it on to see medium stars swell up and
+  redden before they die. It means the opposite of the old switch, and your saved settings are
+  converted, so nothing changes in them.
+- The settings sections you leave open are still open next time.
+- Report an issue shows only on the official site, not in copies of the project.
+
 ## 1.4.0 (2026-12-31)
 
 - Tap a star, black hole or other object in Move mode to follow it as it drifts. If it merges or

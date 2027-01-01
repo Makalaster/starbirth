@@ -21,7 +21,7 @@ as it heats.
   fireball that expands and cools while a web of filaments fades in, with stars
   kindling along them); set
   the simulation
-  speed; toggle mass conservation, red-giant culling and edge wrapping.
+  speed; toggle mass conservation, red giants (off by default: medium stars swell and redden before they die) and edge wrapping.
   **Reset** clears the field to flat gas: nothing happens until you seed it,
   and a stroke of gas sets off expanding waves of star formation.
 - **Gas:** gravity strength; a center vortex that spins and gathers
@@ -102,7 +102,7 @@ Heat spreads at the Heat dissipation rate, sending fronts out through the gas, a
 
 ### Settings between visits
 
-Settings save automatically in your browser's local storage and come back next time you open Starbirth on the same device. Your settings are never sent anywhere. Turn off **Remember my settings in this browser** or use **Forget saved settings** in the Save tab to clear them.
+Settings save automatically in your browser's local storage and come back next time you open Starbirth on the same device. Your settings are never sent anywhere. Turn off **Remember my settings in this browser** or use **Forget saved settings** in the Save tab to clear them. The browser also remembers which tab and sections you left open, until you use **Forget saved settings**.
 
 ### Visit counting
 
@@ -113,7 +113,7 @@ The public site at makalaster.github.io counts visits with [GoatCounter](https:/
 - **Internet addresses:** GoatCounter sees them, as any site does. It says it keeps them in memory for up to 8 hours to avoid counting someone twice, and never stores them. See its [privacy details](https://www.goatcounter.com/help/privacy).
 - **To opt out:** untick **Count my visits** in the Save tab. That browser then stops loading or sending anything to GoatCounter. Ad blockers stop it too, and Starbirth works the same either way.
 
-Copies of this project, local servers and pages opened with `?debug` never count anything. The code is in [`js/visits.js`](js/visits.js); to count visits to your own copy, change the two addresses at the top.
+Copies of this project, local servers and pages opened with `?debug` never count anything. Copies and local servers also hide the **Report an issue** link, since a copy may have its own changes. The code is in [`js/visits.js`](js/visits.js); to count visits to your own copy, change the two addresses at the top. That brings the **Report an issue** link back too, so point it at your own project in `index.html`.
 
 Two other companies see an ordinary web request when the page loads: GitHub, which hosts it, and Google, which supplies the fonts. The Ko-fi link is a plain link, so Ko-fi only sees people who follow it.
 

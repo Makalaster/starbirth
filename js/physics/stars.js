@@ -212,7 +212,7 @@ function endStar(s) {
     nova(s);
     return false;
   }
-  if (!s.giant && !settings.cull && s.m >= 0.6) {
+  if (!s.giant && settings.redGiants && s.m >= 0.6) {
     s.giant = true;
     s.T = 3300;
     s.life += s.life * 0.18 + 80;

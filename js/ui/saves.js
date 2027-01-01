@@ -112,6 +112,7 @@ $('forgetP').onclick = (e) => {
       SETTINGS_KEY,
       'starbirth-lastsave',
       'starbirth-tab',
+      'starbirth-open',
       'starbirth-fsmin',
       'starbirth-statsmin',
     );

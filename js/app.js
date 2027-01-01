@@ -14,12 +14,13 @@ import { showError } from './ui/errors.js';
 import './ui/keyboard.js';
 import { markSaved, readRemembered, remember, showRemember } from './ui/saves.js';
 import { countFrame, updateStats } from './ui/stats.js';
+import { readOpenSections, showOpenSections } from './ui/sections.js';
 import { readStored } from './ui/storage.js';
 import { setTab } from './ui/tabs.js';
 import { isTouching, showView } from './ui/gestures.js';
 import { applyTool, paused, setTool } from './ui/tools.js';
 
-/** Start the app. `restored` ({P, tool, tab}, all optional) wins over settings remembered in this browser. */
+/** Start the app. `restored` ({P, tool, tab, open}, all optional) wins over settings remembered in this browser. */
 export function start(restored) {
   const d = { ...(!restored?.P && remember && readRemembered()), ...restored };
   buildCenter();
@@ -31,6 +32,7 @@ export function start(restored) {
     setTool(d.tool);
   }
   setTab(d.tab ?? readStored('starbirth-tab') ?? 'play');
+  showOpenSections(d.open ?? readOpenSections());
   buildNeighbors();
   syncUI();
   showRemember();

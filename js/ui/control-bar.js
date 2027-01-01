@@ -28,7 +28,7 @@ const CHOOSER_GROUPS = Object.entries(Object.groupBy(BAR_ITEMS, (f) => f.group |
 
 $('fsChoose').innerHTML = CHOOSER_GROUPS.map(
   ([name, items]) =>
-    `<details class="group fsgrp"><summary>${name}<span class="count"></span>${CHEVRON}</summary><div class="cks">` +
+    `<details class="group fsgrp" data-section="Full screen: ${name}"><summary>${name}<span class="count"></span>${CHEVRON}</summary><div class="cks">` +
     items
       .map((f) => `<label class="ck"><input type="checkbox" data-fs="${f.id}">${barLabel(f)}</label>`)
       .join('') +

@@ -15,14 +15,15 @@ const out = process.argv[2] ?? `${root}dist/artifact.html`;
 /** Describes the artifact in search. It takes the place of the site's own description. */
 const SEARCH_META = `<meta name="claude:search" content="A browser sandbox that simulates stochastic self-propagating star formation: a blue nebula of gas pulls into a web under gravity, stars ignite, and their heat blows glowing magenta and orange bubbles whose rims trigger more stars. You paint heat, gas or stars with the mouse, pick gas and heat colors or palettes, and tune gravity, vortex swirl, cooling, nova energy, star lifespans and the mix of star classes from a side panel. Dark space look with tiny star dots on a heat-colored gas field, like a falling-sand or cellular-automaton toy for astronomy.">`;
 
-/** Replaces js/main.js. It keeps the settings and open tab when the artifact updates while someone has it open. */
+/** Replaces js/main.js. It keeps the settings, open tab and open sections when the artifact updates while someone has it open. */
 const ENTRY = `
 import { start } from './js/app.js';
 import { settings } from './js/settings.js';
 import { tool } from './js/ui/tools.js';
+import { openSections } from './js/ui/sections.js';
 import { tab } from './js/ui/tabs.js';
 const hot = window.claude?.hot;
-hot?.snapshot?.(() => ({ P: settings, tool, tab }));
+hot?.snapshot?.(() => ({ P: settings, tool, tab, open: openSections() }));
 if (location.search.includes('debug')) import('./js/debug.js');
 if (hot?.ready) hot.ready(start); else start(hot?.data ?? {});`;
 

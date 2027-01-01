@@ -186,6 +186,6 @@ export function updateStats() {
       .map(([k, n, text = n]) => statRow(k, text))
       .join('') +
     SPECTRAL_CLASSES.map((c, k) => bar(c.name, m.cnt[k], c.color)).join('') +
-    (settings.cull ? '' : bar('RG', m.giants, '#ff5a3a')) +
+    (settings.redGiants ? bar('RG', m.giants, '#ff5a3a') : '') +
     (showDiagnostics ? diagnosticsHTML() : '');
 }

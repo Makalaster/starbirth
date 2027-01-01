@@ -8,8 +8,8 @@
  *
  * Keep what is counted here in step with what visitors are told: "Visit counting" in index.html and README.md.
  */
-/** The one address that counts, so that copies of the project don't add to its numbers. */
-const COUNTED_HOST = 'makalaster.github.io';
+/** The official site's address. Only it counts visits, so that copies of the project don't add to its numbers. */
+const OFFICIAL_HOST = 'makalaster.github.io';
 
 const COUNTER = 'https://makalaster.goatcounter.com/count';
 
@@ -116,9 +116,12 @@ function timeMinute() {
   }, 1000);
 }
 
+/** Is this the official site, and not a copy or a local server? */
+export const isOfficialSite = () => location.hostname === OFFICIAL_HOST;
+
 /** Can this page count at all? Only the public site can. */
 export function canCount() {
-  return location.hostname === COUNTED_HOST && !new URLSearchParams(location.search).has('debug');
+  return isOfficialSite() && !new URLSearchParams(location.search).has('debug');
 }
 
 /** Start or stop counting. The visit itself is counted once, the first time this is switched on. */
