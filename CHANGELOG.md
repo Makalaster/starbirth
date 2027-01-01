@@ -4,7 +4,7 @@ Versions follow [semantic versioning](https://semver.org): the first number goes
 saved by older versions stop working, the second when something is added or changed, and the third
 for fixes alone.
 
-## 1.4.0 (unreleased)
+## 1.4.0 (2026-12-31)
 
 - Tap a star, black hole or other object in Move mode to follow it as it drifts. If it merges or
   turns into something else, the view stays with the result.
