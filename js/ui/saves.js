@@ -99,7 +99,7 @@ $('remember').onchange = (e) => {
     lastSavedText = '';
     saveRemembered();
   } else {
-    removeStored(SETTINGS_KEY);
+    removeStored(SETTINGS_KEY, 'starbirth-own');
     rememberedAt = null;
   }
   showRemember();
@@ -113,6 +113,7 @@ $('forgetP').onclick = (e) => {
       'starbirth-lastsave',
       'starbirth-tab',
       'starbirth-open',
+      'starbirth-own',
       'starbirth-fsmin',
       'starbirth-statsmin',
     );

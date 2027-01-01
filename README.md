@@ -17,7 +17,8 @@ as it heats.
 
 - **Play:** Add or Remove (X switches) with the paint tools: paint heat (carves a hot cavity), a line of gas, or a line of
   stars, or tap to drop black holes that pull in gas and stars, swallow them
-  and grow; start a new nebula, starfield, galactic bar or Big Bang (a lumpy
+  and grow; pick a **preset**, such as Calm nebula, Nova storm or Black hole feast, which sets up the whole simulation and
+  starts a field for it, leaving your colors, speed and star limit alone (**Back to my settings** undoes it); start a new nebula, starfield, galactic bar or Big Bang (a lumpy
   fireball that expands and cools while a web of filaments fades in, with stars
   kindling along them); set
   the simulation

@@ -844,6 +844,17 @@ textarea {
 .btns3.two {
   grid-template-columns: repeat(2, 1fr);
 }
+#presets button {
+  font-size: 13px;
+  padding: 0 4px;
+}
+#ownScene {
+  grid-column: span 2;
+}
+#ownScene:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
 .cks.one {
   grid-template-columns: 1fr;
 }

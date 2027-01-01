@@ -51,6 +51,14 @@ test('Cull red giants becomes Red giants, with the opposite meaning', () => {
   assert.ok(!('cull' in settings));
 });
 
+test('full-screen bars nobody has rearranged gain the presets', () => {
+  const before = DEFAULTS.fsItems.filter((id) => !id.startsWith('preset:'));
+  assert.ok(before.length < DEFAULTS.fsItems.length);
+  assert.deepEqual(upgradeSettings({ sv: 5, fsItems: before }).fsItems, DEFAULTS.fsItems);
+  assert.deepEqual(upgradeSettings({ sv: 5, fsItems: ['step'] }).fsItems, ['step']);
+  assert.deepEqual(upgradeSettings({ sv: 6, fsItems: before }).fsItems, before);
+});
+
 test('bad values cannot get into the settings', () => {
   loadSettings({
     sv: SETTINGS_VERSION,

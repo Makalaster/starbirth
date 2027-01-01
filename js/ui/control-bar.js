@@ -6,6 +6,7 @@ import { step } from '../physics/step.js';
 import { DEFAULTS, settings } from '../settings.js';
 import { CHEVRON, formatValue, isCurved, usePalette } from './controls.js';
 import { $ } from './dom.js';
+import { usePreset } from './presets.js';
 import { randomize } from './randomize.js';
 import { erase, paused, setErase, setPause, setTool, tool } from './tools.js';
 
@@ -321,6 +322,8 @@ $('fsPages').addEventListener('click', (e) => {
     setErase(!erase);
   } else if (kind === 'tg') {
     $('c_' + k).click();
+  } else if (kind === 'preset') {
+    usePreset(k);
   } else if (kind === 'rand') {
     randomize();
   } else if (kind === 'pal') {

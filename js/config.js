@@ -128,8 +128,85 @@ export const MIX_PRESETS = {
   'Red dwarfs': [0, 0, 0, 0, 0, 0, 100],
 };
 
+/** Star mix settings from a list of shares, in class order from O to M. */
+const starMix = (...shares) => Object.fromEntries(STAR_CLASSES.map((c, i) => ['mix' + c.name, shares[i]]));
+
+/** Presets for the whole simulation, by id: its name, the field it starts (see generators in fields.js) and the settings it changes. */
+export const PRESETS = {
+  // The defaults: the way back to the usual simulation.
+  standard: { name: 'Standard', field: 'neb', changes: {} },
+
+  // Small, cool, long-lived stars, so little disturbs the gas and it stays blue.
+  calm: {
+    name: 'Calm nebula',
+    field: 'neb',
+    changes: {
+      ...starMix(0, 0, 0.5, 4, 10, 20, 65.5),
+      starTemp: 0.3,
+      life: 3,
+      nova: 0.01,
+      eddy: 0.4,
+      gasDiss: 40,
+      pnChance: 0.1,
+      jets: false,
+      starMerge: false,
+    },
+  },
+
+  // Many massive stars that die young in big blasts. Fewer nebula shells, so the blasts aren't hidden.
+  storm: {
+    name: 'Nova storm',
+    field: 'neb',
+    changes: { ...starMix(3, 12, 15, 18, 20, 17, 15), nova: 0.35, life: 0.6, pnChance: 0.15 },
+  },
+
+  // A strong center vortex, and little else to break up its arms.
+  spiral: {
+    name: 'Spiral galaxy',
+    field: 'neb',
+    changes: { vortexG: 10, arms: 3, vortexP: 130, eddy: 0.1, gasDiss: 50, pnChance: 0.15, jets: false },
+  },
+
+  // Drifting waves, with fewer nebula shells to cut across the ribbons.
+  ribbons: { name: 'Drifting ribbons', field: 'neb', changes: { waves: true, pnChance: 0.3 } },
+
+  // Holes form often, fire beams easily and burst soon enough to hand their gas back for the next round.
+  feast: {
+    name: 'Black hole feast',
+    field: 'neb',
+    changes: {
+      bhSpont: true,
+      bhChance: 0.45,
+      bhLife: 35,
+      rogue: 0.3,
+      qFeed: 5,
+      whChance: 0.6,
+      thinG: true,
+      pnChance: 0.4,
+    },
+  },
+
+  // Plenty of stars heavy enough to leave pulsars, magnetars and white dwarfs, which then meet and explode.
+  graveyard: {
+    name: 'Star graveyard',
+    field: 'star',
+    changes: {
+      ...starMix(1, 5, 8, 22, 25, 19, 20),
+      life: 0.7,
+      pulsars: true,
+      pulChance: 1,
+      magChance: 0.4,
+      nsChance: 0.5,
+      nsHole: 0,
+      wdChance: 0.9,
+      stealChance: 0.8,
+      pnChance: 0.5,
+    },
+  },
+};
+
 /** Pages of the full-screen bar. */
-export const BAR_PAGES = ['Paint', 'New field', 'Settings', 'View'];
+export const BAR_PAGES = ['Paint', 'Presets', 'New field', 'Settings', 'View'];
 
 /**
  * Everything the full-screen bar can show. Sliders ("sl:") and toggles ("tg:") without a label take it from
@@ -143,6 +220,7 @@ export const BAR_ITEMS = [
   { id: 'erase', page: 'Paint', label: 'Remove' },
   { id: 'sl:brush', page: 'Paint' },
   { id: 'step', page: 'Paint', label: 'Step' },
+  ...Object.entries(PRESETS).map(([id, { name }]) => ({ id: 'preset:' + id, page: 'Presets', label: name })),
   { id: 'gen:neb', page: 'New field', label: 'Nebula' },
   { id: 'gen:star', page: 'New field', label: 'Starfield' },
   { id: 'gen:bar', page: 'New field', label: 'Bar' },

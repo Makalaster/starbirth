@@ -1,7 +1,7 @@
 /**
  * The live settings, their defaults, and loading of saved settings from any version.
  */
-import { BAR_ITEM_IDS, COLORS, SLIDERS, STAR_CLASSES, TOGGLES } from './config.js';
+import { BAR_ITEM_IDS, COLORS, PRESETS, SLIDERS, STAR_CLASSES, TOGGLES } from './config.js';
 
 /** The live settings. Everything here is saved, copied and restored. */
 export const settings = {};
@@ -21,6 +21,37 @@ for (const k in TOGGLES) {
 for (const k in COLORS) {
   settings[k] = COLORS[k].initial;
 }
+
+/** What the full-screen bar showed by default before there were presets. */
+const BAR_BEFORE_PRESETS = [
+  'tool:heat',
+  'tool:gas',
+  'tool:star',
+  'tool:hole',
+  'erase',
+  'gen:neb',
+  'gen:star',
+  'gen:bar',
+  'gen:bang',
+  'gen:flat',
+  'sl:nova',
+  'sl:vortexG',
+  'sl:vortexS',
+  'sl:arms',
+  'tg:bhSpont',
+  'sl:bhChance',
+  'tg:showStats',
+  'tg:glow',
+  'pal:next',
+  'rand:go',
+];
+
+/** What it shows by default now: the same with the presets after the paint tools, in the order of BAR_ITEMS. */
+const DEFAULT_BAR = BAR_BEFORE_PRESETS.toSpliced(
+  BAR_BEFORE_PRESETS.indexOf('erase') + 1,
+  0,
+  ...Object.keys(PRESETS).map((id) => 'preset:' + id),
+);
 
 /** Is this a #rrggbb color? */
 const isHex = (v) => /^#[0-9a-f]{6}$/i.test(v);
@@ -75,6 +106,11 @@ export function upgradeSettings(saved) {
     o.fsItems = o.fsItems.map((id) => (id === 'tg:cull' ? 'tg:redGiants' : id));
   }
 
+  // Version 6 added presets to the full-screen bar. A bar that someone has arranged themselves is left as it is.
+  if (!(o.sv >= 6) && Array.isArray(o.fsItems) && o.fsItems.join() === BAR_BEFORE_PRESETS.join()) {
+    o.fsItems = [...DEFAULT_BAR];
+  }
+
   // Saves from before drifting waves always used the usual physics.
   if (!('waves' in o)) {
     o.waves = false;
@@ -110,30 +146,9 @@ export function loadSettings(saved) {
   }
 }
 
-settings.fsItems = [
-  'tool:heat',
-  'tool:gas',
-  'tool:star',
-  'tool:hole',
-  'erase',
-  'gen:neb',
-  'gen:star',
-  'gen:bar',
-  'gen:bang',
-  'gen:flat',
-  'sl:nova',
-  'sl:vortexG',
-  'sl:vortexS',
-  'sl:arms',
-  'tg:bhSpont',
-  'sl:bhChance',
-  'tg:showStats',
-  'tg:glow',
-  'pal:next',
-  'rand:go',
-];
+settings.fsItems = [...DEFAULT_BAR];
 
-export const SETTINGS_VERSION = 5;
+export const SETTINGS_VERSION = 6;
 
 settings.sv = SETTINGS_VERSION;
 

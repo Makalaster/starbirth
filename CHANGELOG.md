@@ -6,6 +6,9 @@ for fixes alone.
 
 ## 1.5.0 (unreleased)
 
+- New **Presets** on the Play tab and the full-screen bar: Calm nebula, Nova storm, Spiral galaxy,
+  Drifting ribbons, Black hole feast and Star graveyard. One tap sets up the whole simulation and
+  starts a new field. Standard brings back the usual simulation, and Back to my settings undoes it all.
 - "Cull red giants" is now **Red giants**, off by default. Turn it on to see medium stars swell up and
   redden before they die. It means the opposite of the old switch, and your saved settings are
   converted, so nothing changes in them.
