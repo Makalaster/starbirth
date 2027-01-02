@@ -2,7 +2,7 @@
 
 Versions follow [semantic versioning](https://semver.org): the first number goes up when settings saved by older versions stop working, the second when something is added or changed, and the third for fixes alone.
 
-## 1.6.0 (unreleased)
+## 1.6.0 (2027-01-01)
 
 - New **Capture distance** slider, in the Objects tab under Pulsars, then Black holes devour pulsars. Turn it down and pulsars drift past all but the nearest holes; turn it up and a hole reels them in from across the field. It starts at 80, which is how far holes always reached.
 
