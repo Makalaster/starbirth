@@ -9,6 +9,7 @@ import { followAt, holdView, stopFollowing, target, targetName, zoomFollowed } f
 import { W } from '../grid.js';
 import { placeView, resetView, toGrid, view } from '../view.js';
 import { $ } from './dom.js';
+import { waking } from './fade.js';
 import { cancelHole, endStroke, moving, moveStroke, startStroke, whenMovingChanges } from './tools.js';
 
 /** How long a first finger waits before it paints, in case a second is about to land for a pinch. */
@@ -23,13 +24,16 @@ const TAP_REACH = { touch: 18, mouse: 10 };
 /** Fingers (or the mouse) on the field: where each is now, by pointer id. */
 const down = new Map();
 
-/** What the current touch is doing: null, 'waiting', 'painting', 'tapping', 'sliding', 'pinching' or 'done'. */
+/** What the current touch is doing: null, 'waking', 'waiting', 'painting', 'tapping', 'sliding', 'pinching' or 'done'. */
 let action = null;
 
 /** A first finger that hasn't started painting yet: where and when it landed, and the timer that starts it. */
 let waiting = null;
 
-/** A press in Move mode that hasn't moved yet: where it landed on screen and on the grid, and how far off it may be. */
+/**
+ * A press that hasn't moved yet, in Move mode or while the interface was faded out: where it landed on screen, and for
+ * Move mode where on the grid and how far off it may be.
+ */
 let tap = null;
 
 /** What a slide or pinch holds on to: the grid position under it, and for a pinch its starting width and zoom. */
@@ -116,6 +120,10 @@ stage.addEventListener('pointerdown', (e) => {
     startPinch();
   } else if (down.size > 2) {
     return;
+  } else if (waking) {
+    // A tap only brings the interface back, so it can't leave a mark by accident. A drag is meant for the field.
+    action = 'waking';
+    tap = { point };
   } else if (moving) {
     startTap(point, e.pointerType);
   } else if (e.pointerType === 'touch') {
@@ -144,6 +152,17 @@ stage.addEventListener('pointermove', (e) => {
     Math.hypot(point.clientX - tap.point.clientX, point.clientY - tap.point.clientY) > STROKE_START
   ) {
     startSlide(point);
+  }
+  if (
+    action === 'waking' &&
+    Math.hypot(point.clientX - tap.point.clientX, point.clientY - tap.point.clientY) > STROKE_START
+  ) {
+    if (moving) {
+      startSlide(point);
+    } else {
+      action = 'painting';
+      startStroke(gridAt(tap.point));
+    }
   }
   if (action === 'painting') {
     moveStroke(gridAt(point));

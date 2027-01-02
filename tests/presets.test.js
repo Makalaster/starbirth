@@ -29,7 +29,16 @@ test('every preset changes only real settings, to values their controls can show
 });
 
 test('presets leave colors, speed and the full-screen bar alone', () => {
-  const mine = { cLow: '#123456', speed: 5, maxStars: 200, opacity: 0.5, glow: false, fsItems: ['step'] };
+  const mine = {
+    cLow: '#123456',
+    speed: 5,
+    maxStars: 200,
+    opacity: 0.5,
+    glow: false,
+    fadeUI: true,
+    fadeAfter: 20,
+    fsItems: ['step'],
+  };
   loadSettings({ ...mine, sv: SETTINGS_VERSION, waves: false });
   for (const id in PRESETS) {
     use(id);

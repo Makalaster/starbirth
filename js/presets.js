@@ -21,6 +21,8 @@ const LEFT_ALONE = new Set([
   'glow',
   'starTint',
   'keepAwake',
+  'fadeUI',
+  'fadeAfter',
   'showVec',
   'showQuad',
   'showContour',

@@ -511,6 +511,28 @@ main {
   pointer-events: none;
 }
 
+/* ---- Fading out the interface (see js/ui/fade.js) ---- */
+/* Everything but the field itself, and errors. It goes slowly and comes back fast */
+header,
+aside,
+footer,
+#stage > :not(#cv, #errBox) {
+  transition: opacity 0.15s;
+}
+.faded :is(header, aside, footer, #stage > :not(#cv, #errBox)) {
+  opacity: 0;
+  transition-duration: 0.8s;
+}
+.untouchable :is(header, aside, footer, #stage > :not(#cv, #errBox)),
+.untouchable :is(header, aside, footer, #stage > :not(#cv, #errBox)) * {
+  pointer-events: none !important;
+}
+.faded,
+.faded #stage,
+.faded #stage #cv {
+  cursor: none;
+}
+
 /* ---- Control panel ---- */
 aside {
   background: var(--panel);

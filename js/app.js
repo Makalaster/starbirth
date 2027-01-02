@@ -11,6 +11,7 @@ import { draw } from './render/draw.js';
 import { loadSettings, settings } from './settings.js';
 import { syncUI } from './ui/controls.js';
 import { showError } from './ui/errors.js';
+import { updateFade } from './ui/fade.js';
 import './ui/keyboard.js';
 import { markSaved, readRemembered, remember, showRemember } from './ui/saves.js';
 import { countFrame, updateStats } from './ui/stats.js';
@@ -57,6 +58,7 @@ let lastFrameTime = 0;
  */
 function loop(now) {
   requestAnimationFrame(loop);
+  updateFade();
   const dt = lastFrameTime ? Math.min(0.1, (now - lastFrameTime) / 1000) : 1 / 60;
   lastFrameTime = now;
   const f = dt * 60;

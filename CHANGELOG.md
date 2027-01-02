@@ -19,6 +19,8 @@ for fixes alone.
   colors you picked, from cool gas for the coolest stars to hot gas for the hottest.
 - New visitors start at Sim speed 3 instead of 2. Saved settings keep their own speed. If it stutters
   on your phone, turn Sim speed down in the Play tab.
+- New **Fade out the controls** switch in the Look tab, off by default. After 2 to 60 seconds without
+  input, everything but the field fades away. Any touch, key or mouse movement brings it back.
 
 ## 1.4.0 (2026-12-31)
 

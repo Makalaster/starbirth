@@ -43,6 +43,7 @@ export const SLIDERS = {
   nsHole: { label: 'Leaves a black hole', min: 0, max: 1, step: 0.01, initial: 0.3 },
   qFeed: { label: 'Feeding threshold', min: 1, max: 200, step: 1, initial: 20, curve: 'sq' },
   speed: { label: 'Sim speed', min: 1, max: 6, step: 1, initial: 3 },
+  fadeAfter: { label: 'Fade after', min: 2, max: 60, step: 1, initial: 5 },
   opacity: { label: 'Gas opacity', min: 0, max: 1, step: 0.01, initial: 0.85 },
 };
 
@@ -83,6 +84,7 @@ export const TOGGLES = {
   glow: { label: 'Star glow', on: true },
   starTint: { label: 'Tint stars to match the palette', on: false },
   keepAwake: { label: 'Keep screen on in full screen', on: true },
+  fadeUI: { label: 'Fade out the controls', on: false },
   showVec: { label: 'Vortex vectors', on: false },
   showQuad: { label: 'Quad tree', on: false },
   showContour: { label: 'Contours', on: false },
@@ -318,6 +320,8 @@ export const BAR_ITEMS = [
     id: 'tg:' + k,
     page: 'View',
   })),
+  { id: 'tg:fadeUI', page: 'View' },
+  { id: 'sl:fadeAfter', page: 'View' },
   { id: 'pal:next', page: 'View', label: 'Next palette' },
   { id: 'sl:opacity', page: 'View' },
 ];
@@ -361,6 +365,7 @@ export const SHORT_LABELS = {
   qFeed: 'Quasar threshold',
   vortexP: 'Vortex pressure',
   keepAwake: 'Keep screen on',
+  fadeUI: 'Fade controls',
   starTint: 'Tint stars',
   pnBend: 'Holes bend shells',
   pnFeed: 'Holes eat shells',

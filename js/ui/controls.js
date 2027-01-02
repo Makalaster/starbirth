@@ -250,6 +250,12 @@ $('ck_burn').classList.add('sub');
 
 $('dispCks').innerHTML = toggleHTML(['showStats', 'glow', 'showVec', 'showQuad', 'showContour', 'keepAwake']);
 
+$('fadeBox').innerHTML = featureHTML([
+  'fadeUI',
+  'After this long without input, everything but the field fades away. Move the mouse, press a key or touch the screen to bring it back. A tap then does nothing else, but dragging on the field works right away.',
+  ['fadeAfter'],
+]);
+
 $('dispCol').innerHTML = Object.keys(COLORS)
   .map((k) => `<label><input type="color" id="k_${k}">${COLORS[k].label}</label>`)
   .join('');
@@ -272,6 +278,9 @@ export function formatValue(k, v) {
   if (k === 'bhLife') {
     return v >= 125 ? 'Forever' : v + ' s';
   }
+  if (k === 'fadeAfter') {
+    return v + ' s';
+  }
   if (isCurved(k)) {
     return (+v).toFixed(v < 0.1 ? 3 : v < 1 ? 2 : 1);
   }
@@ -282,6 +291,7 @@ export function formatValue(k, v) {
 /** When each dependent slider is usable; any slider not listed always is. */
 const ENABLED_WHEN = {
   arms: () => settings.vortexG > 0,
+  fadeAfter: () => settings.fadeUI,
   swell: () => settings.oGas,
   burnRate: () => settings.burn,
   bhChance: () => settings.bhSpont,
