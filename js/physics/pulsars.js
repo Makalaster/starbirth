@@ -67,8 +67,9 @@ function moveCompact(o, isPulsar) {
         b.feed += 2;
         return false;
       }
-      if (d < K.bpReach) {
-        const f = 1 - d / K.bpReach;
+      // The pull fades to nothing at the capture distance, so a pulsar farther out drifts on freely
+      if (d < settings.bpReach) {
+        const f = 1 - d / settings.bpReach;
         const a = (K.bpG * Math.sqrt(b.m) * f) / (d + 4);
         const ux = dx / d;
         const uy = dy / d;

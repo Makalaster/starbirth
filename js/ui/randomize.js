@@ -89,6 +89,7 @@ export function randomize() {
   put('stealChance', U(0.1, 0.8));
   put('nsChance', U(0.1, 0.8));
   put('nsHole', U(0, 0.7));
+  put('bpReach', L(80, 2));
   if ($('randCol').checked) {
     const n = Object.keys(PALETTES);
     if (ch(0.4)) {

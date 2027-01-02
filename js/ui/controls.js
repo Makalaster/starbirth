@@ -148,7 +148,11 @@ const PULSARS = [
       'Throw sudden flares instead of sweeping beams. Their field lines wind up tight just before one.',
       ['magChance'],
     ],
-    ['bhPulsar', 'Pulsars spiral in and are torn apart in a kilonova.'],
+    [
+      'bhPulsar',
+      'Pulsars that drift within the capture distance spiral in and are torn apart in a kilonova. The whole field is about 200 across.',
+      ['bpReach'],
+    ],
     ['whPulsar', 'White holes push pulsars away and spin them back up.'],
     [
       'nsMerge',
@@ -300,6 +304,7 @@ const ENABLED_WHEN = {
   magChance: () => settings.pulsars && settings.magnetars,
   smChance: () => settings.starMerge,
   stealChance: () => settings.planetary && settings.wdSteal,
+  bpReach: () => settings.pulsars && settings.bhPulsar,
   nsChance: () => settings.pulsars && settings.nsMerge,
   nsHole: () => settings.pulsars && settings.nsMerge,
   whChance: () => settings.whites,

@@ -282,3 +282,21 @@ test('a new grid size keeps the field and its stars', () => {
   }
   assertHealthy();
 });
+
+for (const [reach, caught] of [
+  [80, true],
+  [20, false],
+]) {
+  test(`a black hole ${caught ? 'captures' : 'ignores'} a pulsar 40 cells away when the capture distance is ${reach}`, () => {
+    run({ pulsars: true, bpReach: reach, bhLife: 125, pushAll: false }, 'flat', 1);
+    const hole = newHole(100, 100, 20);
+    hole.vx = hole.vy = 0;
+    world.holes.push(hole);
+    world.pulsars.push(pulsar(140, 100));
+    recountMass();
+    assert.equal(
+      runUntil(() => world.kilonovas > 0, 2500),
+      caught,
+    );
+  });
+}

@@ -335,9 +335,7 @@ export const K = {
   magHeat: 400,
   /** How long before a flare its field lines start to tighten, in ticks */
   magWarn: 100,
-  /** Reach of a black hole's pull on them */
-  bpReach: 80,
-  /** Strength of that pull */
+  /** Strength of a black hole's pull on them (the Capture distance slider sets its reach) */
   bpG: 0.005,
   /** Sideways nudge that makes them orbit */
   bpSpin: 1.5,

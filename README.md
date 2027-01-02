@@ -135,7 +135,7 @@ Each has its own toggle, in the Objects tab unless noted; tap the arrow beside i
 - **Jets from newborn stars** (Stars tab): some new stars fire twin jets that plough outward, sweeping gas into clumps at their tips that can collapse into new stars, so a jet can leave a short chain of stars behind it.
 - **Quasar jets:** a black hole feeding hard fires twin beams across the field.
 - **Magnetars:** some pulsars are born as magnetars that throw sudden flares.
-- **Black holes devour pulsars:** a pulsar spirals into a black hole and is torn apart in a kilonova.
+- **Black holes devour pulsars:** a pulsar spirals into a black hole and is torn apart in a kilonova. A slider sets how close it must be to be captured.
 - **White holes revive pulsars:** a white hole pushes pulsars away and spins them back up.
 
 ### Objects acting on each other
