@@ -4,7 +4,7 @@ Versions follow [semantic versioning](https://semver.org): the first number goes
 saved by older versions stop working, the second when something is added or changed, and the third
 for fixes alone.
 
-## 1.5.1 (unreleased)
+## 1.5.1 (2027-01-01)
 
 - The controls now fade out only in full screen. Outside full screen they always stay in view. The
   switch in the Look tab is now called **Fade out controls in full screen**.
