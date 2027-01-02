@@ -84,3 +84,103 @@ The first numbered version. Everything before it was unnumbered.
 - The field stays in view while the settings scroll.
 - The stats panel folds down to the star count.
 - The version is shown at the bottom of the Save tab.
+
+## Before 1.0.0 (2026-12-17 to 2026-12-24)
+
+Starbirth had no version numbers yet, so these changes are listed by the day they reached the public
+site.
+
+### 2026-12-24
+
+- Objects now act on each other. Blasts and beams push things around, white holes push each other
+  away, and nebula shells flatten where they meet.
+- Pulsars, white dwarfs and close stars can merge. White dwarfs steal gas from passing stars, and
+  pulsars tear white dwarfs apart. Each of these has its own switch, and the random ones have chance
+  sliders.
+- Magnetars show their field lines.
+
+### 2026-12-23
+
+- New **Drifting waves** switch in the Gas tab, off by default. Heat from young stars pushes long
+  ribbons of gas across the field, lighting new stars as they go.
+- A reset field stays calm until you paint on it, even with Drifting waves on.
+- Fixed novas pushing gas slightly off center, and the quad tree overlay.
+
+### 2026-12-22
+
+- New **Remove** mode, so the paint tools can take away as well as add.
+- New **Eddies** slider: slow whirls that stir gas and heat into swirls.
+- Gas fades smoothly between thick clouds and empty space, and heat keeps its colors instead of
+  turning the whole field hot or cold.
+- New Swell rate and Burn rate sliders, and a **Thin gas keeps clumping** switch that keeps stars
+  forming as the gas runs out.
+- Fixed gas being lost when stars died and at the edges of the field.
+- The simulation takes about 40% less time per step, with no visible change.
+
+### 2026-12-21
+
+- Stars are made from the gas around them and give it back when they die. The new **Gas per star**
+  slider sets how much.
+- Jets from newborn stars plough gas into clumps that can form more stars, and planetary nebulae are
+  real expanding shells that can do the same.
+- Black holes eat more, swirl and wobble as they merge, bend and eat nebula shells, and swallow white
+  dwarfs.
+- Black and white holes glow violet as they collide, and the heavier one now survives with what is
+  left of its mass. Evenly matched ones still destroy each other.
+- Fixed very large black holes being drawn with their edges cut off.
+- "Hot gas swells" and "Stars burn gas" are now separate switches.
+- Gas dissipation is now called **Gas spreading**, since it never removed any gas.
+- White holes are dimmer, and white dwarfs are round glowing points.
+
+### 2026-12-20
+
+- Fixed full screen going blank in Brave on Android, and the field hiding behind the browser's
+  toolbars.
+- Vortex pressure runs from -150 to 150 and sets which way the center vortex spins and how strongly. 0
+  turns it off.
+- Each object's sliders and options now sit under its switch, and the list of full-screen controls is
+  grouped.
+- Quasar jets are rarer, with a slider for how hard a black hole must feed to fire them.
+- If something goes wrong, the game keeps running and shows the error. Tapping the stats panel shows
+  details that help track problems down.
+
+### 2026-12-19
+
+- Stars move. Gravity pulls them toward dense gas and they swing through the filaments.
+- Heat stays where it lands and spreads outward, so stars clear growing holes and novas send rings
+  through the gas.
+- New objects, each with its own switch: planetary nebulae, white dwarfs and their supernovae, jets
+  from newborn stars, quasar jets and magnetars.
+- Black holes tear pulsars apart, white holes spin them back up, and a black hole that reaches a white
+  hole destroys them both.
+- Black holes die early if they go hungry or swallow 90% of all matter. An optional switch lets you
+  click one to collapse it.
+- Separate sliders for the center vortex and the vortices around stars.
+- New **Randomize settings** button, with Undo.
+- Settings are remembered in your browser between visits. You can turn this off or clear them in the
+  Save tab.
+- The default mix of star types has more A, F and G stars, and each type has its own lifetime.
+- Nova energy rises more gently along its slider.
+- The screen stays on in full screen, and star glow is on by default. Both can be switched off.
+- Fixed a big slowdown with Wrap edges on.
+
+### 2026-12-18
+
+- New **Black hole** tool. Holes pull in gas and stars, grow, and burst when their time runs out. They
+  can also form on their own, drift across the field and merge.
+- New **Big Bang** field: a lumpy fireball that expands and cools into a web of gas.
+- White holes and pulsars.
+- Full screen, with pages of controls you can swipe, customize and fold away.
+- Choose from 1 to 8 spiral arms.
+- The simulation runs at the same speed on every screen. It used to run faster on screens that refresh
+  more often.
+
+### 2026-12-17
+
+- The first public version: paint heat, gas and stars onto a nebula, a starfield or a galactic bar, and
+  watch stars form, explode and set off more.
+- Choose the mix of star types, pick your own colors or a palette, and copy your settings as text to
+  keep them.
+- Later that day: vortices that wind gas into a spiral galaxy or whirl it around each star, much
+  bigger novas, and a Reset that clears the field to calm, flat gas.
+- Later that day: buttons to go back to the last settings you loaded, or to the defaults.
