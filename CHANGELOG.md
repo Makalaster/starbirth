@@ -4,7 +4,7 @@ Versions follow [semantic versioning](https://semver.org): the first number goes
 saved by older versions stop working, the second when something is added or changed, and the third
 for fixes alone.
 
-## 1.5.0 (unreleased)
+## 1.5.0 (2027-01-01)
 
 - New **Presets** on the Play tab and the full-screen bar: Calm nebula, Nova storm, Spiral galaxy,
   Drifting ribbons, Black hole feast and Star graveyard. One tap sets up the whole simulation and
