@@ -34,7 +34,7 @@ everything does; this file is about how to work on it.
 ## How it fits together
 
 - `js/physics/` never touches the page, so tests run it in Node. `step.js` shows a whole tick in order.
-- 60 steps a second at Sim speed 1; the default speed is 2. The field is about 200 cells across, and full screen reshapes
+- 60 steps a second at Sim speed 1; the default speed is 3. The field is about 200 cells across, and full screen reshapes
   it to fit the window.
 - Positions are in grid cells. `js/view.js` holds zoom and position, which only change the picture.
 - `js/ui/gestures.js` turns touches into strokes, slides and pinches; `js/ui/tools.js` does the painting.

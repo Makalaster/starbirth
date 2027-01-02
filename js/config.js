@@ -84,7 +84,7 @@ export const TOGGLES = {
   glow: { label: 'Star glow', on: true },
   starTint: { label: 'Tint stars to match the palette', on: false },
   keepAwake: { label: 'Keep screen on in full screen', on: true },
-  fadeUI: { label: 'Fade out the controls', on: false },
+  fadeUI: { label: 'Fade out controls in full screen', on: false },
   showVec: { label: 'Vortex vectors', on: false },
   showQuad: { label: 'Quad tree', on: false },
   showContour: { label: 'Contours', on: false },

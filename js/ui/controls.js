@@ -252,7 +252,7 @@ $('dispCks').innerHTML = toggleHTML(['showStats', 'glow', 'showVec', 'showQuad',
 
 $('fadeBox').innerHTML = featureHTML([
   'fadeUI',
-  'After this long without input, everything but the field fades away. Move the mouse, press a key or touch the screen to bring it back. A tap then does nothing else, but dragging on the field works right away.',
+  'In full screen, everything but the field fades away after this long without input. Move the mouse, press a key or touch the screen to bring it back. A tap then does nothing else, but dragging on the field works right away.',
   ['fadeAfter'],
 ]);
 

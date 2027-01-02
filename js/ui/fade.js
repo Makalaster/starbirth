@@ -1,10 +1,12 @@
 /**
- * Fading out the whole interface after a while without input, so only the field is left. Any input brings it back.
+ * Fading out the controls in full screen after a while without input, so only the field is left. Any input brings them
+ * back. Outside full screen they always stay.
  *
- * Faded controls can't be pressed, since nobody means to press a button they can't see. Touches there reach whatever is
- * behind them: the field in full screen, or the empty page.
+ * Faded controls can't be pressed, since nobody means to press a button they can't see. Touches there reach the field
+ * behind them.
  */
 import { settings } from '../settings.js';
+import { isFullscreen } from './fullscreen.js';
 
 /** How long a tap's click may take to arrive after the finger lifts, in milliseconds. */
 const CLICK_WAIT = 350;
@@ -43,9 +45,9 @@ function wake() {
   }
 }
 
-/** Fade the interface out when it is due. Called every frame, so a change to the setting counts at once. */
+/** Fade the interface out when it is due. Called every frame, so changing the setting or leaving full screen counts at once. */
 export function updateFade() {
-  if (!settings.fadeUI) {
+  if (!settings.fadeUI || !isFullscreen) {
     if (faded) {
       wake();
     }
@@ -94,7 +96,7 @@ listen('pointerup', (e) => {
   }
 });
 
-// The browser took the touch over, to scroll the page, so no click will follow
+// The browser took the touch over, so no click will follow
 listen('pointercancel', (e) => {
   pressed.delete(e.pointerId);
   wake();
@@ -115,7 +117,7 @@ listen('scroll', () => {
   }
 });
 
-// Coming back to the page, or leaving full screen with the phone's back button, should never show an empty page
+// Coming back to the page, or entering full screen, starts with the controls in view
 document.addEventListener('visibilitychange', wake);
 
 document.addEventListener('fullscreenchange', wake);

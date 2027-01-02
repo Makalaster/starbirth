@@ -68,9 +68,9 @@ floating bar gives you swipeable pages of controls (Paint, New field, Settings,
 View) that you can customize in the Look tab. The bar folds down into a small
 pill (folded by default on phones).
 
-Fade out the controls (Look tab, off by default): after 2 to 60 seconds without input, everything but the field fades
-away, in full screen or not. Any touch, key or mouse movement brings it back. A tap that brings it back does nothing else,
-but a drag on the field paints or slides as usual.
+Fade out controls in full screen (Look tab, off by default): after 2 to 60 seconds without input, everything but the field
+fades away. Any touch, key or mouse movement brings it back. A tap that brings it back does nothing else, but a drag on the
+field paints or slides as usual. Outside full screen the controls always stay.
 
 Keyboard: Space pauses, 1/2/3/4 pick the heat, gas, star or black hole tool,
 X switches Add and Remove, M switches Paint and Move, 0 shows the whole field and
