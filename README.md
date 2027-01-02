@@ -113,7 +113,7 @@ Settings save automatically in your browser's local storage and come back next t
 
 The public site at makalaster.github.io counts visits with [GoatCounter](https://www.goatcounter.com), an open source service, to show where people find Starbirth and what they enjoy. It uses no cookies.
 
-- **Counted:** that the page was opened, and the site or link that brought the visitor (a link can carry a label, such as `?ref=reddit`); browser, system, language, screen width and rough location, such as country; and whether the visitor went full screen, turned on Drifting waves, placed a black hole, stayed a minute or tapped the Ko-fi link.
+- **Counted:** that the page was opened, and the site or link that brought the visitor (a link can carry a label, such as `?ref=reddit`); browser, system, language, screen width and rough location, such as country; and whether the visitor went full screen, turned on Drifting waves, placed a black hole, stayed a minute or tapped the Ko-fi link; and which presets they started, by name.
 - **Never sent:** settings, colors, or anything made on the field.
 - **Internet addresses:** GoatCounter sees them, as any site does. It says it keeps them in memory for up to 8 hours to avoid counting someone twice, and never stores them. See its [privacy details](https://www.goatcounter.com/help/privacy).
 - **To opt out:** untick **Count my visits** in the Save tab. That browser then stops loading or sending anything to GoatCounter. Ad blockers stop it too, and Starbirth works the same either way.

@@ -21,6 +21,8 @@ for fixes alone.
   on your phone, turn Sim speed down in the Play tab.
 - New **Fade out the controls** switch in the Look tab, off by default. After 2 to 60 seconds without
   input, everything but the field fades away. Any touch, key or mouse movement brings it back.
+- The public site now also counts which presets are started. The Save tab still says exactly what is
+  counted and how to turn it off.
 
 ## 1.4.0 (2026-12-31)
 

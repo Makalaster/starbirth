@@ -8,6 +8,8 @@
  *
  * Keep what is counted here in step with what visitors are told: "Visit counting" in index.html and README.md.
  */
+import { PRESETS } from './config.js';
+
 /** The official site's address. Only it counts visits, so that copies of the project don't add to its numbers. */
 const OFFICIAL_HOST = 'makalaster.github.io';
 
@@ -22,6 +24,11 @@ const ACTIONS = {
   'black-hole': 'Placed a black hole',
   'one-minute': 'Stayed a minute',
   'ko-fi': 'Tapped the Ko-fi link',
+
+  // One for each preset, such as "preset-storm", to show which are liked best
+  ...Object.fromEntries(
+    Object.entries(PRESETS).map(([id, { name }]) => ['preset-' + id, `Started the ${name} preset`]),
+  ),
 };
 
 /** Is this visit being counted? */

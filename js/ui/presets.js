@@ -4,6 +4,7 @@
 import { PRESETS } from '../config.js';
 import { generate } from '../physics/fields.js';
 import { currentScene, presetSettings, sameScene } from '../presets.js';
+import { countAction } from '../visits.js';
 import { $ } from './dom.js';
 import { applySettings, remember } from './saves.js';
 import { readStoredJSON, removeStored, writeStored } from './storage.js';
@@ -39,6 +40,7 @@ export function usePreset(id) {
   lastPreset = currentScene();
   keepOwn(before);
   generate(PRESETS[id].field);
+  countAction('preset-' + id);
 }
 
 $('presets').insertAdjacentHTML(
